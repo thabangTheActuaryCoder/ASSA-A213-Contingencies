@@ -4,7 +4,13 @@
 **2027 ASSA Syllabus:** 3.3 (Part III: 60%) · **CM1 CMP:** Ch. 23 · **Slides:** [L07 PDF](slides-pdf/L07_Mortality_Profit_DSAR.pdf)
 :::
 
-Mortality profit analysis decomposes whether actual death experience in a policy year was **financially favourable or unfavourable** relative to the insurer's reserving basis. **ASSA April 2026 Q8** tested **last-survivor death strain and mortality profit**, explicitly noting it as one of the hardest discriminators on the paper [@assa2027a213; @acted2019cm1; @assa2026reports].
+Mortality profit analysis decomposes whether actual death experience in a policy year was **financially favourable or unfavourable** relative to the insurer's reserving basis. **ASSA April 2026 Q8** and **October 2026 Q6** tested **two-life / last-survivor death strain and mortality profit**, explicitly noting them as two of the toughest discriminators on the 2026 papers [@assa2027a213; @acted2019cm1; @assa2026reports].
+
+::: {.callout-tip}
+## The Big Picture — Think of DSAR as "The Extra Cheque the Insurer Must Write"
+Suppose a policyholder with a R500,000 life policy dies at the end of Year 5, and the insurer had ALREADY saved R120,000 in their reserve pot (${}_5 V$). Does the insurer lose R500,000 on that death? **No!** It already has R120,000 sitting ready — it only needs to find the **extra R380,000** ($\text{DSAR} = S - {}_5 V$).
+Now flip it to a **life annuity**: when an annuitant dies, the insurer pays R0 AND gets to **keep** the R480,000 reserve pot it no longer needs! So the "extra cheque" is **negative** ($\text{DSAR} = -\text{R}480\,000$) — meaning extra deaths create a **mortality profit** on annuities!
+:::
 
 ---
 
@@ -43,6 +49,15 @@ For a **last-survivor assurance** (pays $S$ only on the **second death**):
 ---
 
 ## 7.2 Worked Examples & DSAR Visualisation
+
+### Past-Paper Walkthrough: ASSA October 2026 Q6 — Paid-Up Joint Policy Paying on BOTH Deaths!
+> **Real Exam Scenario:** A South African insurer holds 100 paid-up joint whole-life policies (both lives aged 60 exact at start of Year 11) paying **R40,000 on the first death** and **R100,000 on the second death** (EOY).
+- **Why students got tangled:** When **one** life dies during Year 11, TWO financial events happen simultaneously at year-end:
+  1. The insurer pays the first-death benefit of **R40,000**;
+  2. The policy does **NOT** end — its year-end reserve switches from the 2-alive reserve (${}_{11} V_{\text{both}}$) to the single-life reserve (${}_{11} V_{61} = 100\,000 A_{61}$)!
+- **Clean Human Formula for 1st-Death DSAR:**
+  $$\text{DSAR}_{\text{1st death}} = \underbrace{40\,000}_{\text{Cash paid}} + \underbrace{100\,000 A_{61}}_{\text{New reserve needed}} - \underbrace{\bigl(40\,000 A_{61:61} + 100\,000 A_{\overline{61:61}}\bigr)}_{\text{Old 2-alive reserve released}}!$$
+- **And don't forget expected first deaths!** With two independent lives aged 60, the probability that **exactly one** dies is **$2 q_{60} p_{60}$** (NOT $q_{60}$!) — **ASSA Oct 2026 Q6** specifically flagged candidates who wrote $100 q_{60}$!
 
 ### Example 7.1 (Assurance vs. Annuity Mortality Profit — Opposite Signs!)
 1. **Whole-Life Assurance Portfolio ($N = 1\,000$ lives, $S = \text{R}500\,000$, ${}_5 V = \text{R}120\,000$, $q = 0.008$, $\theta = 6$ actual deaths):**

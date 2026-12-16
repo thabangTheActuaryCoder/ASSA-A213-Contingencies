@@ -6,6 +6,14 @@
 
 Cashflow projection and **profit testing** bridge traditional formula-based actuarial mathematics to modern spreadsheet modelling — and form the **heart of ASSA A213b (Computer-Based Excel Assignment)** every single sitting [@assa2027a213; @acted2019cm1; @assa2026reports].
 
+::: {.callout-tip}
+## The Big Picture — How to Read a Profit-Test Table Like a Human
+Stop thinking of profit testing as 12 scary columns — it is literally **a bank statement for one average surviving policy in Year $t$**, followed by two tiny steps:
+1. **Profit Vector ($\text{PRO}_t$):** *"Assuming the policyholder is STILL HERE on 1 January of Year $t$, how much spare cash is left in the bank on 31 December after paying expenses, claims, and topping up next year's reserve?"*
+2. **Profit Signature ($\text{PS}_t$):** *"Great — now what is the chance the policyholder ACTUALLY made it to 1 January of Year $t$? Multiply $\text{PRO}_t$ by ${}_{t-1}p_x$!"*
+3. **NPV:** *"Discount those expected yearly profit cheques back to today at the shareholders' target return (RDR $r$)!"*
+:::
+
 ---
 
 ## 8.1 Profit Testing Cashflow Architecture (Conventional & Multi-Decrement)

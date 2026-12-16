@@ -6,6 +6,13 @@
 
 Policy reserves are the financial core of life insurance solvency and the **most heavily penalised topic** on recent written sittings: **ASSA April 2026 Q9** (*"The retrospective reserve was often confused with the prospective reserve, and few candidates could set up the recursive relationship"*) and **ASSA October 2026 Q2** (*"The weakest question on the paper... most candidates stalled after rolling the recursion"*) [@assa2027a213; @acted2019cm1; @assa2026reports].
 
+::: {.callout-tip}
+## The Big Picture — Why Does an Insurer Need a Reserve?
+Think of a level-premium life policy like saving for an older, more expensive version of yourself. When you are 35, your mortality risk is tiny, so your level premium is **more** than needed to cover this year's claims. When you are 75, your mortality risk is huge, so that exact same level premium is **nowhere near enough**. The insurer MUST save those early surpluses in a dedicated pot — that pot is the **policy reserve ${}_t V$**.
+- **Prospective reserve** asks: *"Looking forward from today, how big is the shortfall between future claims and future premiums?"*
+- **Retrospective reserve** asks: *"Looking backward from today, how much surplus did past premiums accumulate after paying past claims?"*
+:::
+
 ---
 
 ## 6.1 Prospective vs. Retrospective Reserves & Conditions for Equality
@@ -49,6 +56,19 @@ $$\text{Earned Asset Share / Reserve Before Alteration } ({}_t V_{\text{old}}) -
 ---
 
 ## 6.3 Worked Examples & Reserve Progression Visualisation
+
+### Past-Paper Walkthrough: ASSA October 2026 Q2 — The Weakest Question on the Paper! (7 Marks)
+> **Real Exam Question:** A whole-life policy ($S = \text{R}100$, EOY death, no expenses) sold to $(x)$ has level annual premiums of $\text{R}3.43$ payable for a **maximum of 10 years**. Given ${}_9 V = \text{R}35.19$, $q_{x+9} = 0.012716$, and $i = 6\%$, find the level annual whole-life premium $P_{x+10}$ for a brand-new policy sold to a life aged $x + 10$ on the same basis.
+
+**Why Most Candidates Stalled (and the 4-Step Human Breakthrough!):**
+1. **Step 1 — Roll the reserve one year forward ($t = 9 \to 10$):** At time 9, the 10th and *final* premium ($\text{R}3.43$) is paid! Apply the recursive reserve equation:
+   $$(35.19 + 3.43)(1.06) = 0.012716(100) + (1 - 0.012716)\,{}_{10} V \implies 40.9372 - 1.2716 = 0.987284\,{}_{10} V \implies {}_{10} V = \mathbf{R40.1765}.$$
+2. **Step 2 — The "Aha!" Moment That Unlocked All 6 Marks:** After time 10, **zero future premiums remain** on the 10-pay policy! So prospectively at age $x + 10$:
+   $${}_{10} V = \text{EPV(Future Benefits)} - 0 = 100\,A_{x+10} \implies A_{x+10} = \frac{40.1765}{100} = \mathbf{0.401765}!$$
+3. **Step 3 — Convert $A_{x+10}$ to $\ddot{a}_{x+10}$ via the mirror-image bridge ($d = 0.06/1.06$):**
+   $$\ddot{a}_{x+10} = \frac{1 - 0.401765}{0.06 / 1.06} = \mathbf{10.5688}.$$
+4. **Step 4 — Price the new whole-life policy at age $x + 10$:**
+   $$P_{x+10} = \frac{100\,A_{x+10}}{\ddot{a}_{x+10}} = \frac{40.1765}{10.5688} = \mathbf{R3.80\text{ p.a.}} \quad (\text{exact official ASSA report answer!})$$
 
 ### Example 6.1 (Prospective Net Reserve & Recursive Reserve Step)
 1. **10-Year Endowment Assurance ($S = \text{R}100\,000, i = 5\%$):** Given $A_{x:\overline{10}|} = 0.62$ and $A_{x+5:\overline{5}|} = 0.79$ ($d = 0.05/1.05$):

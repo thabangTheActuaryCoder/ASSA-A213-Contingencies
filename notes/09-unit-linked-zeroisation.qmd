@@ -6,6 +6,14 @@
 
 Unit-linked profit testing and **zeroisation** of future negative non-unit cashflows appear on **almost every ASSA A213 sitting** — including **October 2026 Q4** (*unit fund vs. non-unit income from unallocated premiums & bid–offer spreads*), **October 2026 CBA Q1** (*15-year unit-linked endowment funding a retirement annuity at age 65 with advice fees*), and **October 2025 Q8** (*"Many students failed to approach the zeroisation aspect correctly"*) [@assa2027a213; @acted2019cm1; @assa2026reports].
 
+::: {.callout-tip}
+## The Big Picture — Two Separate Bank Accounts + "No Future Rescue Cash!"
+Picture a unit-linked policy as **two physical bank accounts** sitting side by side:
+- **Account 1 (Unit Fund):** Belongs to the **policyholder** — premiums (after allocation % and bid–offer spread) go in, grow at market return $g$, and pay an annual management fee (AMC) to the insurer.
+- **Account 2 (Non-Unit Fund):** Belongs to the **insurer** — it collects every fee (unallocated premium, bid–offer spread, AMC) and pays every real-world bill (commissions, admin expenses, and any death guarantee *above* the unit fund).
+- **What is Zeroisation?** Regulators say: *"You may lose money in Year 1 (New Business Strain), because shareholders fund it upfront. You may **NOT** plan to lose money in Year 2, Year 3, ... — you must set aside a cash buffer (non-unit reserve) from earlier years so every future year is at least R0!"* That is why you ALWAYS work **backwards from maturity**!
+:::
+
 ---
 
 ## 9.1 Unit Fund vs. Non-Unit Fund Mechanics (ASSA Oct 2026 Q4!)
@@ -52,6 +60,26 @@ Always work **STRICTLY BACKWARDS** from the final year $t = n$ down to $t = 2$ (
 ---
 
 ## 9.3 Worked Example: 3-Year Backward Zeroisation & Impact Visualisation
+
+### Past-Paper Walkthrough: ASSA October 2026 Q4 — Complete Unit-Linked Year 1 & Charge Strategy! (12 Marks)
+> **Real Exam Question:** A life aged 45 exact takes a 10-year unit-linked endowment: annual premium $\text{R}5\,000$ in advance, **95% allocation**, **5% bid–offer spread**, nil AMC, death benefit $\max(\text{Unit Fund},\; \text{R}60\,000)$ at EOY. Basis: `AM92 Ultimate` ($q_{45} = 0.001465$), initial expense $\text{R}1\,000$, recurring expense $\text{R}200$ from Year 1, unit growth $8\%$, non-unit interest $8\%$, $\text{RDR} = 12\%$.
+> *(i)* Find Year-1 closing Unit Fund. *(ii)* Find EPV of Year-1 profit. *(iii)* Comment. *(iv)* Compare replacing the 5% bid–offer spread (**Option A**) with a 1% AMC (**Option B**).
+
+**Step-by-Step Human Solution (Matching Official ASSA Report to the Cent!):**
+1. **Part (i) — Policyholder's Unit Fund (End of Year 1):**
+   - Cash invested in units at bid value: $5\,000 \times 0.95 \times (1 - 0.05) = \mathbf{R4\,512.50}$.
+   - Grow at $8\%$ (nil AMC): $\text{UF}_1 = 4\,512.50 \times 1.08 = \mathbf{R4\,873.50}$.
+2. **Part (ii) — Insurer's Non-Unit Cashflow & EPV of Year-1 Profit:**
+   - Non-unit income at $t = 0$: $5\,000 - 4\,512.50 = \mathbf{R487.50}$ (this automatically combines the 5% unallocated premium + 5% bid–offer spread!).
+   - Subtract Year-1 expenses ($\text{R}1\,000 + \text{R}200 = \text{R}1\,200$): $\text{NUCF}_1^{\text{start}} = 487.50 - 1\,200 = \mathbf{-R712.50}$.
+   - Accumulate at $8\%$ non-unit interest: $-712.50 \times 1.08 = -769.50$.
+   - Subtract expected **excess** death cost (**NOT** full R60,000!): $0.001465 \times (60\,000 - 4\,873.50) = \mathbf{R80.76}$.
+   - Year-1 profit $\text{PRO}_1 = -769.50 - 80.76 = \mathbf{-R850.26}$.
+   - Discount to $t = 0$ at **12% RDR** (**NOT** 8% unit growth!): $\text{EPV(Profit}_1) = -850.26 / 1.12 = \mathbf{-R759.16}$.
+3. **Part (iii) — Should the Insurer Panic?** **No!** A negative Year-1 cashflow is normal **New Business Strain** caused by heavy upfront initial expenses ($\text{R}1\,000$), provided later years' positive profits recover it and deliver a positive overall NPV!
+4. **Part (iv) — Option A (5% Bid–Offer Upfront) vs. Option B (1% Annual AMC):**
+   - **Insurer prefers Option A** if it wants cashflow **earlier** (reducing New Business Strain and boosting NPV at a high 12% RDR, with lower exposure to early lapses or market crashes!). **Option B** may earn higher total Rand fees in later years as the fund compounds, *if* persistency and investment growth are strong.
+   - **Policyholder prefers Option B** early on because 100% of allocated money starts compounding immediately (better if they surrender early!), though over a long high-growth term a 1% annual drag can eventually exceed a one-off 5% spread!
 
 ### Example 9.1 (Step-by-Step Backward Zeroisation — Exact Verification)
 A 3-year unit-linked policy produces unzeroised expected non-unit cashflows $\text{CF} = (+120,\; -45,\; -80)$ per policy in force at the start of each year, with $i_{\text{nu}} = 4\%$, mortality $q = (0.004, 0.005, 0.006)$ (no lapses), and $\text{RDR} = 10\%$:

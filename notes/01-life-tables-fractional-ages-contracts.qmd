@@ -6,6 +6,11 @@
 
 Single-decrement contingencies form **20%** of ASSA Subject A213 and provide the notation, life-table machinery, and contract definitions used across the entire exam. Recent **ASSA A213a Examiners' Reports (April 2026 Q3, October 2026 Q1, October 2025 Q1)** repeatedly highlight **fractional-age assumptions (UDD vs. Constant Force)** and **select-table duration indexing** as top differentiators [@assa2027a213; @acted2019cm1; @assa2026reports].
 
+::: {.callout-tip}
+## The Big Picture — Intuition Before Formulas
+Think of A213 (Contingencies) as **A211 Financial Mathematics with one real-world twist: people don't live forever**. In A211, you discounted a guaranteed R100 cashflow at time $t$ by $v^t$. In A213, you simply multiply that same $v^t$ by the **probability that the person is alive (or dies) at time $t$**. Everything in Chapter 1 is just learning how to read those survival odds off a life table — including what happens *between* birthdays (fractional ages) and right after a medical exam (select mortality).
+:::
+
 ---
 
 ## 1.1 Life Insurance & Annuity Contract Taxonomy (Syllabus 1.1)
@@ -57,6 +62,17 @@ For integer age $x$ and fractional duration $0 < s < 1$ (with $p_x = 1 - q_x$):
 ---
 
 ## 1.4 Worked Example & Visualising UDD vs. Constant Force + Timeline
+
+### Past-Paper Walkthrough: ASSA April 2026 Q3 & October 2026 Q1 (Think Like an Actuary!)
+
+1. **ASSA April 2026 Q3 — Valuing $a_{71.625}^{(8)}$ under Constant Force between ages 71 and 72 (`PMA92C20`, 4%):**
+   - **Why students panicked:** The table only has integer ages $71$ and $72$ — not $71.625$!
+   - **Human step-by-step roadmap:** Notice $71.625 = 71 + \frac{5}{8}$ (literally $3$ eighth-years away from age $72$!). Split the annuity on a number line into two easy pieces:
+     1. The **$3$ payments BEFORE age 72** (at exact ages $71.75, 71.875, 72.00$, i.e. $t = \frac{1}{8}, \frac{2}{8}, \frac{3}{8}$ years from now), each valued using constant-force survival $(p_{71})^t$ and discount factor $v^t$;
+     2. The **remaining whole-life annuity starting from integer age 72**, discounted back $\frac{3}{8}$ of a year: $v^{3/8} (p_{71})^{3/8}\,a_{72}^{(8)}$ (where $a_{72}^{(8)} \approx a_{72} + \frac{7}{16}$ straight from the `PMA92C20` table!).
+   - *Takeaway:* Whenever you see a fractional age like $71.625$, **step cleanly to the next integer birthday** one payment at a time, then hand off to the integer life table!
+2. **ASSA October 2026 Q1 — Select Duration Continuity:**
+   - **The mental picture:** If a 40-year-old passes a medical exam today ($[40]$) and we ask about their death probability between ages $50$ and $55$, they do **NOT** take a brand-new medical exam at age $50$! Their selection wore off years ago — so duration continues from $10$ (use **ultimate** age $50$, NOT select $[50]$!).
 
 ### Example 1.1 (Fractional-Age Calculation & Select Timeline)
 Suppose $q_{60} = 0.012$ ($p_{60} = 0.988$) and we require ${}_{0.4} p_{60}$:

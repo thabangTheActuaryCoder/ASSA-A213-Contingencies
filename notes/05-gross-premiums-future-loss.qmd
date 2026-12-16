@@ -6,6 +6,14 @@
 
 Part III (**Pricing and Reserving**) accounts for a massive **60%** of ASSA Subject A213! It begins with the **Gross Future Loss Random Variable $L_0$**, the **Equivalence Principle**, realistic expense loadings (initial, renewal, and claim expenses), and **variance/percentile pricing** [@assa2027a213; @acted2019cm1; @assa2026reports].
 
+::: {.callout-tip}
+## The Big Picture — What Does "Future Loss $L_0$" Really Mean?
+Imagine you are the insurer selling **one** life policy today. Because you don't know when your customer will die, your financial outcome is a random variable: **Money Going Out** (claims + expenses) minus **Money Coming In** (premiums), all discounted to today. That is $L_0$.
+- If the customer dies in Year 1, $L_0$ is a **huge positive number** (big loss for you!).
+- If the customer lives to 95, $L_0$ is **negative** (big profit for you!).
+The **Equivalence Principle** ($\mathbb{E}[L_0] = 0$) simply sets the fair break-even premium so that across thousands of customers, the long-lived customers pay for the early deaths!
+:::
+
 ---
 
 ## 5.1 Gross Future Loss Random Variable $L_0$ & Equivalence Principle
@@ -44,6 +52,13 @@ $$L_0 = \text{PV(Future Benefits)} + \text{PV(Future Expenses)} - \text{PV(Futur
 ---
 
 ## 5.3 Worked Example & Visualising Future Loss Distribution
+
+### Past-Paper Design Blueprints: ASSA April 2026 Q5 & Q6 (How to Decompose Complex Covers!)
+1. **ASSA April 2026 Q5 — Stepped Decreasing Mortgage Protection:** A 10-year term assurance pays **R100,000** in years 1–5 and **R20,000** in years 6–10 (immediately on death).
+   - *Human shortcut:* Don't integrate piecewise! View the cover as **two stacked rectangles**: a base **R20,000** cover for the full 10 years ($\bar{A}^1_{55:\overline{10}|}$) **PLUS** an extra **R80,000** layer for the first 5 years ($\bar{A}^1_{55:\overline{5}|}$)!
+   $$\text{EPV(Benefits)} = 20\,000\,\bar{A}^1_{55:\overline{10}|} + 80\,000\,\bar{A}^1_{55:\overline{5}|}.$$
+2. **ASSA April 2026 Q6 — 30-Year With-Profits Endowment with Compound Bonus $b$:** Base sum assured R200,000 grows by compound reversionary bonus $b$ each year!
+   - *Human shortcut:* Whenever benefits grow at compound rate $b$ while discounting at rate $i$, factor out $(1+b)^{-1}$ (depending on whether bonus vests at start or end of year!) and read the assurance factor straight off the tables at the **net interest rate** $i^* = \frac{1 + i}{1 + b} - 1$!
 
 ### Example 5.1 (Whole-Life Gross Premium & Net Variance)
 A whole-life policy with sum assured $S = \text{R}100\,000$ (payable at end of year of death) has $A_x = 0.35$, ${}^2 A_x = 0.18$, and $i = 5\%$ ($d = 0.05/1.05 = 0.047619$). Expenses are: initial $\text{R}500 + 25\%$ of first premium, renewal $\text{R}50 + 4\%$ of each subsequent premium (from year 2), and claim expense $\text{R}300$.

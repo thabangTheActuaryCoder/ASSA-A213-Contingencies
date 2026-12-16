@@ -6,6 +6,13 @@
 
 Every pricing and reserving calculation in Part III rests on rapid, error-free valuation of **life assurances, life annuities, their second moments (variances), $p$-thly payment adjustments, and increasing/decreasing benefits**. **ASSA October 2026 Q5** explicitly noted that candidates lost heavy marks on **$K_x$ boundary conditions** and forgetting to subtract the square of the first moment when computing variance [@assa2027a213; @acted2019cm1; @assa2026reports].
 
+::: {.callout-tip}
+## The Big Picture — Why Assurances & Annuities Are Mirror Images
+Here is the single most helpful mental picture in all of Contingencies: suppose you lend R1 to someone who pays you interest $d$ at the start of every year while they are alive, and returns the R1 principal when they die. Because both streams together must be worth R1 today:
+$$1 = d\,\ddot{a}_x + A_x \iff A_x = 1 - d\,\ddot{a}_x.$$
+That is why **you never have to memorise annuity variances separately**: an annuity $\ddot{a}_{\overline{K+1}|} = (1 - v^{K+1})/d$ is literally just a linear rescaling of the assurance $v^{K+1}$, so its standard deviation is always $\text{SD}(\text{Assurance}) / d$!
+:::
+
 ---
 
 ## 2.1 Assurance & Annuity Present-Value Random Variables & Moments
@@ -53,6 +60,28 @@ Let $v = (1+i)^{-1}$, $d = 1 - v = i/(1+i)$, and $\delta = \ln(1+i)$. For a life
 ---
 
 ## 2.3 Worked Examples & Visualising Assurance/Annuity Timelines
+
+### Past-Paper Walkthrough 1: ASSA April 2026 Q2(i) — 10-Year Continuous Endowment (7 Marks)
+> **Real Exam Question:** A 10-year endowment assurance pays $\text{R}50\,000$ immediately on death or on survival to maturity for a life aged 32. Level premiums are payable continuously. Basis: $\mu_x = 0.02$ (all ages), $i = 7.2508\%$ p.a., ignore expenses. Calculate the annual premium rate $P$.
+
+**Step-by-Step Human Solution:**
+1. **Spot the hidden clean number first:** Always convert $i$ to $\delta$ when cashflows are continuous! Here $\delta = \ln(1.072508) = \mathbf{0.070000}$ exactly! (Whenever an ASSA exam gives a weirdly specific rate like `7.2508%`, check $\ln(1+i)$ — it's almost always a clean round $\delta$!)
+2. **Value the continuous 10-year annuity $\bar{a}_{32:\overline{10}|}$:** With constant $\mu = 0.02$ and $\delta = 0.07$, the combined discount+mortality rate is $\mu + \delta = 0.09$:
+   $$\bar{a}_{32:\overline{10}|} = \int_0^{10} e^{-0.09 t}\,dt = \frac{1 - e^{-0.90}}{0.09} = \mathbf{6.593675}.$$
+3. **Use the mirror-image shortcut for the endowment $\bar{A}_{32:\overline{10}|}$:** No second integral needed!
+   $$\bar{A}_{32:\overline{10}|} = 1 - \delta\,\bar{a}_{32:\overline{10}|} = 1 - 0.07(6.593675) = \mathbf{0.538443}.$$
+4. **Equate EPV(Premiums) = EPV(Benefits):**
+   $$P \cdot 6.593675 = 50\,000 \times 0.538443 \implies P = \mathbf{R4\,083.03\text{ p.a.}}$$
+
+### Past-Paper Walkthrough 2: ASSA October 2026 Q5 (Deferred Assurance Variance) & Q8(i) (Immediate Claims)
+- **Why students failed Oct 2026 Q5 (15-year deferred assurance on $[55]$):** They tried to write $\operatorname{Var}(Z) = {}_{15}p_{[55]}\,v^{15}({}^2 A_{70} - A_{70}^2)$. **WRONG!** Remember variance is **NOT linear** in probability! Always go back to basics:
+  1. Write the PV random variable explicitly: $Z = v^{K_{[55]}+1}$ if $K_{[55]} \ge 15$, and $Z = 0$ if $K_{[55]} < 15$.
+  2. First moment: $\mathbb{E}[Z] = v^{15}\,{}_{15}p_{[55]}\,A_{70}$.
+  3. Second moment (square the discount factor AND keep ${}_{15}p_{[55]}$ to the power 1!): $\mathbb{E}[Z^2] = v^{30}\,{}_{15}p_{[55]}\,{}^2 A_{70}$.
+  4. Subtract the square: $\operatorname{Var}(Z) = \mathbb{E}[Z^2] - (\mathbb{E}[Z])^2 = v^{30}\,{}_{15}p_{[55]}\,{}^2 A_{70} - \bigl(v^{15}\,{}_{15}p_{[55]}\,A_{70}\bigr)^2$!
+- **Oct 2026 Q8(i) Bookwork (Two Immediate-Death Approximations — 3 Marks):**
+  1. $\bar{A}_x \approx (1 + i)^{1/2} A_x$: assumes deaths occur **on average halfway through the year** (claims paid at mid-year instead of year-end).
+  2. $\bar{A}_x \approx \dfrac{i}{\delta} A_x$: exact under the **Uniform Distribution of Deaths (UDD)** assumption across each year of age!
 
 ### Example 2.1 (Constant Force $\mu = 0.02, \delta = 0.05$)
 - $\bar{A}_x = \dfrac{\mu}{\mu + \delta} = \dfrac{0.02}{0.07} = \mathbf{0.285714}$, \quad ${}^2 \bar{A}_x = \dfrac{\mu}{\mu + 2\delta} = \dfrac{0.02}{0.12} = \mathbf{0.166667}$.

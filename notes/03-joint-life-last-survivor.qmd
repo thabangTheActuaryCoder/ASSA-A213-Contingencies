@@ -6,6 +6,13 @@
 
 Multiple-life contracts (joint mortgages, spouse/widow reversionary pensions, and last-survivor estate-duty policies) are tested on **almost every ASSA A213a sitting** — including **April 2026 Q7 (reversionary widow's annuity)**, **April 2026 Q8 (last-survivor logic & death strain)**, and **October 2026 Q3 (constant-force contingent first-death assurance)** [@assa2027a213; @acted2019cm1; @assa2026reports].
 
+::: {.callout-tip}
+## The Big Picture — Two Lives Without Getting Tangled in Notation
+Picture two spouses $(x)$ and $(y)$ holding **two separate single-life tickets**. At the moment the **first** spouse dies, one ticket ends — that is the **joint-life** status $xy$. At the moment the **second** spouse dies, the remaining ticket ends — that is the **last-survivor** status $\overline{xy}$. Because together those two events are literally the exact same two deaths in chronological order, the sum of their values MUST equal the sum of the two single tickets:
+$$\text{Joint } (xy) + \text{Last-Survivor } (\overline{xy}) = (x) + (y).$$
+Keep that one picture in your head and every inclusion–exclusion formula in Chapter 3 writes itself!
+:::
+
 ---
 
 ## 3.1 Joint-Life ($xy$) vs. Last-Survivor ($\overline{xy}$) Statuses
@@ -44,6 +51,18 @@ $$a_{\overline{xy}} = a_x + a_y - a_{xy}, \qquad \ddot{a}_{\overline{xy}} = \ddo
 ---
 
 ## 3.3 Worked Example & Survival-Curve Visualisation
+
+### Past-Paper Walkthrough: ASSA October 2026 Q3 — Why $\mu_y$ & $\delta$ Cancel Out! (11 Marks)
+> **Real Exam Question:** Independent male $(x)$ with constant $\mu_x = 0.03$ and female $(y)$ with constant $\mu_y = 0.02$ buy a whole-life policy paying $\text{R}100\,000$ immediately if $(x)$ dies while $(y)$ is still alive. Premiums $P$ are payable continuously until the **first death** ($\delta = 0.05$, ignore expenses).
+> *(i)* Show $\text{EPV(Benefit)} = 100\,000\frac{\mu_x}{\mu_x + \mu_y + \delta}$. *(ii)* Find $P$. *(iii)* Explain **why** $P$ is independent of both $\delta$ and $\mu_y$.
+
+**Step-by-Step Human Solution:**
+1. **Part (i) — First-Principles Integral:** For $(x)$ to die at exact time $t$ while $(y)$ is still alive, *both* must survive to $t$ ($e^{-(\mu_x+\mu_y)t}$), and then $(x)$ dies in $(t, t+dt)$ ($\mu_x\,dt$), discounted by $e^{-\delta t}$:
+   $$\text{EPV(Benefit)} = 100\,000 \int_0^\infty e^{-(\mu_x + \mu_y + \delta)t}\,\mu_x\,dt = 100\,000\,\frac{\mu_x}{\mu_x + \mu_y + \delta} = 100\,000\frac{0.03}{0.10} = \mathbf{R30\,000}.$$
+2. **Part (ii) — Continuous Premium $P$:** Premiums run until the **first death**, so $\bar{a}_{xy} = \int_0^\infty e^{-(\mu_x+\mu_y+\delta)t}\,dt = \dfrac{1}{\mu_x + \mu_y + \delta} = \mathbf{10.0000}$:
+   $$P \cdot \frac{1}{\mu_x + \mu_y + \delta} = 100\,000\,\frac{\mu_x}{\mu_x + \mu_y + \delta} \implies P = 100\,000\,\mu_x = \mathbf{R3\,000\text{ p.a.}}$$
+3. **Part (iii) — The Plain-English Explanation That Earns Full Marks (Poorly Answered in Oct 2026!):**
+   Both the premium stream and the death benefit exposure **operate over the exact same time window** (while both $(x)$ and $(y)$ are alive, ceasing on the first death). At every instant $dt$ while both are alive, the insurer collects $P\,dt$ and faces an expected instantaneous claim cost of $100\,000\,\mu_x\,dt$ — so the policy is **self-funding instantaneously** ("pay-as-you-go" with zero reserve!), meaning neither the discount rate $\delta$ nor the female's mortality $\mu_y$ affects the required premium rate!
 
 ### Example 3.1 (Constant-Force Two-Life Suite — ASSA Oct 2026 Q3 & Apr 2026 Q7)
 Two independent lives $(x)$ and $(y)$ have constant forces $\mu_x = 0.02$, $\mu_y = 0.03$, and force of interest $\delta = 0.05$:

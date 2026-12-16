@@ -6,6 +6,11 @@
 
 Health insurance (income protection, critical illness, long-term care) and policies subject to competing exits (death, surrender/lapse, ill-health retirement) are valued using **multi-state Markov models** and **multiple decrement tables**. **ASSA April 2026 Q2**, **October 2026 Q7**, and **April 2026 CBA Q1** (3-state Accelerated Death Benefit pricing) all tested this exact machinery [@assa2027a213; @acted2019cm1; @assa2026reports].
 
+::: {.callout-tip}
+## The Big Picture — Competing Risks in Plain English
+Imagine 1,000 people start the year with a life policy, and in a normal world 15 of them would die during the year ($q^d = 1.5\%$). Now suppose **half the policyholders cancel their policies mid-year**. Will the insurer still see 15 in-force deaths? **No!** Some people who *would* have died in November already cancelled in May and left the book! That is the entire difference between an **independent rate $q^d$** (world with no lapses) and a **dependent rate $(aq)^d$** (real world where lapses compete with death — so $(aq)^d < q^d$ always!).
+:::
+
 ---
 
 ## 4.1 Multi-State Markov Valuation for Health & Critical Illness (Syllabus 2.2)
@@ -48,6 +53,13 @@ Assuming each force $\mu_x^j$ is **constant** across $[x, x+1)$, with $\mu_x^\ta
 ---
 
 ## 4.3 Worked Example & Competing-Decrement Visualisation
+
+### Past-Paper Walkthrough: ASSA Oct 2026 Q7(i) & April 2026 CBA Q1
+- **ASSA Oct 2026 Q7(i) — General Reasoning (2 Marks):** *"Explain why $(aq)_x^d < q_x^d$ when both death and withdrawal occur continuously."*
+  - **Model 2-sentence answer:** Because withdrawal operates continuously alongside death, some lives who would otherwise have died later in the year **withdraw first** and leave the risk pool. Consequently, fewer lives remain exposed to in-force death throughout the year, strictly reducing the observed dependent death probability $(aq)_x^d$ below the single-decrement independent rate $q_x^d$.
+- **ASSA April 2026 CBA Q1 — 3-State Accelerated Death Benefit (Excel Modelling Intuition):**
+  - Policy starts Healthy ($H$) and pays **R1,000,000** on death from $H$, **R500,000** on diagnosis of a listed medical condition (policy terminates immediately!), or **R2,000,000** on survival to maturity.
+  - Because **both** death and diagnosis terminate the policy (no recovery back to $H$!), it is a clean **2-decrement model** out of state $H$: at each time step, expected cash outflow is $(aq)_t^d \cdot 1\,000\,000 + (aq)_t^i \cdot 500\,000$, and survivors moving to the next step multiply by $(ap)_t = 1 - (aq)_t^d - (aq)_t^i$!
 
 ### Example 4.1 (Death vs. Withdrawal Competing Decrements)
 Suppose active policyholders face two constant forces over $[x, x+1)$: mortality $\mu_x^d = 0.015$ and withdrawal/lapse $\mu_x^w = 0.085$, so $\mu_x^\tau = 0.100$:
