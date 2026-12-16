@@ -1,0 +1,46 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A213 $\cdot$ L04: Multi-State \& Multiple Decrement Models}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 04 $\cdot$ PART II: MULTIPLE LIFE \& DECREMENT (20\%)}
+  {Multi-State Markov \& Multiple Decrements}
+  {Health/CI Valuation, Dependent vs. Independent Rates \& Constant-Force Bridge}
+  {2.2 -- 2.3 (CM1 CMP Ch. 19 \& 22)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Multi-State Markov Valuation \& Multiple Decrements \exambadge{Apr 2026 CBA}}
+  \begin{block}{Multi-State Cashflows (Health / Critical Illness / Accelerated Death)}
+    \begin{itemize}
+      \item \textbf{Continuous benefit while in state $j$:} $B \int_0^n v^t\,{}_t p_x^{ij}\,dt$.
+      \item \textbf{Lump sum on transition $j \to k$:} $S \int_0^n v^t\,{}_t p_x^{ij}\,\mu_{x+t}^{jk}\,dt$.
+      \item \textbf{Premiums paid while Healthy ($H$):} $P \int_0^n v^t\,{}_t p_x^{HH}\,dt$ (waived while Sick!).
+    \end{itemize}
+  \end{block}
+  \begin{block}{Constant-Force Multiple Decrement Bridge ($\mu_x^\tau = \sum_j \mu_x^j$)}
+    \[
+      (ap)_x = e^{-\mu_x^\tau} = \prod_j p_x^j, \qquad (aq)_x^j = \frac{\mu_x^j}{\mu_x^\tau}\bigl(1 - e^{-\mu_x^\tau}\bigr), \qquad q_x^j = 1 - e^{-\mu_x^j} > (aq)_x^j.
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{2. Worked Example \& ASSA Chief Examiner Traps \exambadge{Apr \& Oct 26}}
+  \begin{exampleblock}{Worked Example: Death ($\mu^d = 0.015$) vs. Withdrawal ($\mu^w = 0.085$)}
+    $\mu^\tau = 0.100 \implies (ap)_x = e^{-0.100} = \mathbf{0.904837}$, \quad $(aq)_x = \mathbf{0.095163}$:
+    \begin{itemize}
+      \item Dependent death $(aq)_x^d = \frac{0.015}{0.100}(0.095163) = \mathbf{0.014274} <$ independent $q_x^d = \mathbf{0.014888}$.
+      \item Dependent withdrawal $(aq)_x^w = \frac{0.085}{0.100}(0.095163) = \mathbf{0.080888} <$ independent $q_x^w = \mathbf{0.081488}$.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{alertblock}{Chief Examiner Traps (ASSA Apr 2026 Q2 \& Oct 2026 Q7)}
+    \begin{enumerate}
+      \item \textbf{EOY vs. Immediate Payment Timing (Oct 2026 Q7):} Check whether death/lapse benefits pay at \textbf{end of year} or \textbf{immediately}!
+      \item \textbf{Dependent $<$ Independent Always:} Competing exits strictly compress $(aq)_x^j$ below $q_x^j$!
+      \item \textbf{April 2026 CBA Q1 (3-State Accelerated Benefit):} Both death and diagnosis are absorbing $\implies (ap)_t = 1 - (aq)_t^d - (aq)_t^i$.
+    \end{enumerate}
+  \end{alertblock}
+\end{frame}
+
+\end{document}

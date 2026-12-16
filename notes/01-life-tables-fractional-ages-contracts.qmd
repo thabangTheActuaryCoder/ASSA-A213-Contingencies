@@ -1,0 +1,138 @@
+# Life Tables, Select Mortality, Fractional Ages & Contracts {#sec-life-tables-contracts}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** 1.1 – 1.2.3 (Part I: 20%) · **CM1 CMP:** Ch. 13 – 15 · **Slides:** [L01 PDF](slides-pdf/L01_Life_Tables_Contracts.pdf)
+:::
+
+Single-decrement contingencies form **20%** of ASSA Subject A213 and provide the notation, life-table machinery, and contract definitions used across the entire exam. Recent **ASSA A213a Examiners' Reports (April 2026 Q3, October 2026 Q1, October 2025 Q1)** repeatedly highlight **fractional-age assumptions (UDD vs. Constant Force)** and **select-table duration indexing** as top differentiators [@assa2027a213; @acted2019cm1; @assa2026reports].
+
+---
+
+## 1.1 Life Insurance & Annuity Contract Taxonomy (Syllabus 1.1)
+
+| Contract Type | Contingent Benefit Trigger | Key Actuarial Feature |
+| :--- | :--- | :--- |
+| **Whole Life Assurance** | Pays sum assured $S$ on death at **any** time | Certain payout; timing $T_x$ is random |
+| **Term Assurance ($n$ yrs)** | Pays $S$ only if death occurs **within** $n$ years ($T_x < n$) | Pure protection; no maturity benefit |
+| **Pure Endowment ($n$ yrs)** | Pays $S$ only if life **survives** to time $n$ ($T_x \ge n$) | Pure survival benefit (used for retirement/deferral) |
+| **Endowment Assurance ($n$ yrs)** | Pays $S$ on death within $n$ yrs **OR** survival to $n$ | Term Assurance $+$ Pure Endowment! |
+| **Life Annuities** | Level/varying payments while alive (whole life, temporary, deferred, guaranteed $g$ yrs) | Advance ($\ddot{a}$), Arrear ($a$), or Continuous ($\bar{a}$) |
+| **Conventional With-Profits** | Guaranteed base $S$ + **regular reversionary bonuses** (simple/compound) + **terminal bonus** | Once declared, reversionary bonuses are guaranteed! |
+| **Unit-Linked** | Fund value (units $\times$ bid price) + optional guaranteed death floor ($\max(S, \text{Fund})$) | Investment risk borne by policyholder |
+| **Accumulating / Unitised With-Profits (UWP)** | Premiums accumulate in a monetary or unitised fund via guaranteed + discretionary bonus additions + terminal bonus | Smooths investment returns; may apply **Market Value Reduction (MVR)** on early surrender |
+
+---
+
+## 1.2 Select & Ultimate Life Tables ($l_x, d_x, l_{[x]+r}$)
+
+Let $T_x$ be the continuous future lifetime of a life aged $x$, and $K_x = \lfloor T_x \rfloor \in \{0, 1, 2, \dots\}$ be the **curtate future lifetime** (completed whole years lived).
+- **Ultimate table functions:** $l_x$ (expected survivors to exact age $x$ from radix $l_0$), $d_x = l_x - l_{x+1}$ (deaths between ages $x$ and $x+1$).
+- **Core survival & mortality probabilities:**
+  $${}_n p_x = \frac{l_{x+n}}{l_x}, \qquad {}_n q_x = 1 - {}_n p_x = \frac{l_x - l_{x+n}}{l_x}, \qquad {}_{n|m} q_x = {}_n p_x \cdot {}_m q_{x+n} = \frac{l_{x+n} - l_{x+n+m}}{l_x}.$$
+- **Principle of Consistency & Trivial Radix (2025 Handwritten Notes):** ${}_{t+s} p_x = {}_t p_x \cdot {}_s p_{x+t} = {}_s p_x \cdot {}_t p_{x+s}$, and because ${}_t p_x = \frac{l_{x+t}}{l_x} = \frac{{}_{x+t-\alpha}p_\alpha}{{}_{x-\alpha}p_\alpha}$, the choice of starting radix $l_\alpha$ cancels out completely!
+- **Select Mortality (Underwriting Effect):** A life newly underwritten at age $x$ (denoted $[x]$) experiences lighter mortality during a **select period $s$** (e.g. $s = 2$ years in `AM92`!):
+  $$l_{[x]} \longrightarrow l_{[x]+1} \longrightarrow l_{[x]+2} = l_{x+2} \quad (\text{ultimate table reached once duration } r \ge s!).$$
+  Thus, ${}_n p_{[x]+r} = \dfrac{l_{[x]+r+n}}{l_{[x]+r}}$ (replacing $[x]+r+n$ with ultimate $x+r+n$ whenever $r + n \ge s$).
+
+---
+
+## 1.3 Fractional-Age Assumptions: UDD vs. Constant Force (Apr 2026 Q3!)
+
+Standard tables (`AM92`, `PMA92C20`, `ELT15`) give $l_x$ at **integer ages only**. For $0 < s < 1$, two assumptions interpolate between $x$ and $x+1$:
+
+::: {.callout-note}
+## Theorem 1.1 (UDD vs. Constant Force of Mortality — ASSA Apr 2026 Q3 & Oct 2025 Q1!)
+For integer age $x$ and fractional duration $0 < s < 1$ (with $p_x = 1 - q_x$):
+
+| Quantity | **Uniform Distribution of Deaths (UDD)** | **Constant Force of Mortality ($\mu_{x+s} = \mu$)** |
+| :--- | :--- | :--- |
+| **Underlying Model** | $l_{x+s} = (1 - s)l_x + s\,l_{x+1}$ (linear $l_{x+s}$) | $\mu_{x+s} = \mu = -\ln p_x$ (exponential $l_{x+s}$) |
+| **Fractional Death ${}_s q_x$** | $\mathbf{s \cdot q_x}$ | $\mathbf{1 - (p_x)^s} = 1 - e^{-\mu s}$ |
+| **Fractional Survival ${}_s p_x$** | $\mathbf{1 - s\,q_x}$ | $\mathbf{(p_x)^s} = e^{-\mu s}$ |
+| **Deferred Fractional ${}_{s|t} q_x$** | $t \cdot q_x$ (for $s + t \le 1$) | $(p_x)^s \bigl(1 - (p_x)^t\bigr)$ |
+| **Force $\mu_{x+s}$** | $\dfrac{q_x}{1 - s\,q_x}$ (strictly **increasing** in $s$!) | Constant $\mu = -\ln(1 - q_x)$ |
+| **Continuous Assurance Bridge** | $\bar{A}_x = \dfrac{i}{\delta} A_x$ (exact under UDD!) | Exact integral $\frac{\mu}{\mu + \delta}$ if $\mu$ constant all ages |
+:::
+
+---
+
+## 1.4 Worked Example & Visualising UDD vs. Constant Force + Timeline
+
+### Example 1.1 (Fractional-Age Calculation & Select Timeline)
+Suppose $q_{60} = 0.012$ ($p_{60} = 0.988$) and we require ${}_{0.4} p_{60}$:
+1. **Under UDD:** ${}_{0.4} p_{60} = 1 - 0.4(0.012) = \mathbf{0.995200}$ (${}_{0.4} q_{60} = 0.004800$).
+2. **Under Constant Force:** $\mu = -\ln(0.988) = \mathbf{0.012073}$, so ${}_{0.4} p_{60} = (0.988)^{0.4} = \mathbf{0.995183}$ (${}_{0.4} q_{60} = 0.004817$).
+   *(Notice ${}_s p_x^{\text{CF}} < {}_s p_x^{\text{UDD}}$ always for $0 < s < 1$ because $e^{-\mu s}$ is strictly convex!)*
+
+```{python}
+#| label: fig-fractional-age-timeline
+#| fig-cap: "Left: Comparison of fractional-year death probability ${}_s q_x$ under UDD (linear) vs. Constant Force (concave) for high-age mortality ($q = 0.25$ magnified to show curvature cleanly). Right: Select-to-ultimate actuarial timeline (2-year select period as in AM92) illustrating why duration continues seamlessly rather than resetting."
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.2))
+
+# --- Panel 1: UDD vs Constant Force ---
+s = np.linspace(0, 1, 200)
+q_demo = 0.25
+q_udd = s * q_demo
+q_cf  = 1.0 - (1.0 - q_demo) ** s
+ax1.plot(s, q_udd, color=NAVY, lw=2.3, ls="--", label="UDD: ${}_s q_x = s \\cdot q_x$ (linear)")
+ax1.plot(s, q_cf, color=CRIMSON, lw=2.4, label="Constant Force: ${}_s q_x = 1 - (p_x)^s$")
+ax1.fill_between(s, q_udd, q_cf, color=CRIMSON, alpha=0.12, label="CF > UDD on $(0,1)$")
+ax1.set_title("Fractional Mortality ${}_s q_x$ (UDD vs. Constant Force)", fontweight="bold", color=NAVY)
+ax1.set_xlabel("Fractional Age $s \\in [0, 1]$")
+ax1.set_ylabel("Probability ${}_s q_x$")
+ax1.grid(alpha=0.25)
+ax1.legend(frameon=False, fontsize=8.5)
+
+# --- Panel 2: Select-to-Ultimate Timeline (AM92 s=2) ---
+ax2.axhline(0, color=NAVY, lw=2.2)
+pts = [0, 1, 2, 3, 4]
+labels = ["$[x]$\n(Select $r=0$)", "$[x]+1$\n(Select $r=1$)", "$x+2$\n(Ultimate!)", "$x+3$\n(Ultimate)", "$x+4$\n(Ultimate)"]
+cols   = [CRIMSON, CRIMSON, TEAL, TEAL, TEAL]
+for p, lbl, col in zip(pts, labels, cols):
+    ax2.scatter([p], [0], color=col, s=110, zorder=5)
+    ax2.text(p, -0.30, lbl, ha="center", va="top", fontsize=8.3, color=col, fontweight="bold")
+ax2.annotate("", xy=(2, 0.28), xytext=(0, 0.28), arrowprops=dict(arrowstyle="<->", color=CRIMSON, lw=1.8))
+ax2.text(1.0, 0.36, "Select Period ($s = 2$ yrs)\nLighter underwritten $q_{[x]+r}$", ha="center", color=CRIMSON, fontsize=8.5, fontweight="bold")
+ax2.annotate("", xy=(4, 0.28), xytext=(2, 0.28), arrowprops=dict(arrowstyle="<->", color=TEAL, lw=1.8))
+ax2.text(3.0, 0.36, "Ultimate Table ($l_{x+r}$)\nSelection worn off", ha="center", color=TEAL, fontsize=8.5, fontweight="bold")
+ax2.set_title("Select vs. Ultimate Life-Table Number Line", fontweight="bold", color=NAVY)
+ax2.set_xlim(-0.5, 4.5)
+ax2.set_ylim(-0.75, 0.72)
+ax2.axis("off")
+
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## 1.5 Python Verification Lab & ASSA Chief Examiner Traps
+
+```{python}
+import numpy as np
+
+q60 = 0.012
+p60 = 1.0 - q60
+s = 0.4
+p_udd = 1.0 - s * q60
+p_cf  = p60 ** s
+mu_cf = -np.log(p60)
+
+print(f"0.4p60 (UDD)            = {p_udd:.6f}  (0.4q60 = {1 - p_udd:.6f})")
+print(f"0.4p60 (Constant Force) = {p_cf:.6f}  (0.4q60 = {1 - p_cf:.6f}, mu = {mu_cf:.6f})")
+```
+
+::: {.callout-warning}
+## High-Frequency ASSA A213a Traps (2025–2026 Examiners' Reports)
+1. **ASSA April 2026 Q3 (Omitting Fractional-Age Adjustments!):** When an exam gives an exact fractional age (e.g. $x = 65.5$ on `PMA92C20`), you MUST apply the stated fractional-age assumption (`UDD` or `Constant Force`) to bridge to the nearest integer age — NEVER round $65.5$ to $65$ or $66$!
+2. **ASSA October 2026 Q1 (Select Duration Continuity Trap):** If a life aged $[40]$ survives 10 years (${}_{10}p_{[40]}$), the remaining contract starts from **age 50 ultimate** (duration continues from $10$ — do NOT restart select duration at $[50]$!).
+3. **UDD Formula for ${}_t q_{x+s}$ (Starting at a Fractional Age $x+s$):** Under UDD, ${}_t q_{x+s} = \dfrac{t\,q_x}{1 - s\,q_x}$ (conditional on surviving $s$!), NOT simply $t\,q_x$! Under Constant Force, the memoryless property makes ${}_t q_{x+s} = 1 - (p_x)^t$ independent of $s$!
+:::

@@ -1,0 +1,62 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A213 $\cdot$ L01: Life Tables, Fractional Ages \& Contracts}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 01 $\cdot$ PART I: SINGLE DECREMENT MODELS (20\%)}
+  {Life Tables, Select Mortality \& Contracts}
+  {Assurance/Annuity Taxonomy, Select Tables ($l_{[x]+r}$) \& UDD vs. Constant Force}
+  {1.1 -- 1.2.3 (CM1 CMP Ch. 13 -- 15)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Life Insurance \& Annuity Contract Taxonomy \sylref{Syl 1.1}}
+  \begin{block}{Core Policy Structures on ASSA A213}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      \textbf{Contract} & \textbf{Benefit Trigger} & \textbf{Key Actuarial Feature} \\
+      \midrule
+      Whole Life / Term / Pure Endow. & Death anytime / within $n$ / survival to $n$ & Endowment $=$ Term $+$ Pure Endowment \\
+      Conventional With-Profits & Guaranteed $S$ + reversionary + terminal bonus & Declared reversionary bonuses are guaranteed \\
+      Unit-Linked & Unit fund + optional guaranteed death floor & Investment risk borne by policyholder \\
+      Accumulating / Unitised WP & Monetary/unitised fund + bonus additions & Smoothed returns; possible MVR on surrender \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+  \begin{exampleblock}{Select \& Ultimate Life Tables ($s = 2$ yrs in AM92)}
+    ${}_n p_x = l_{x+n}/l_x$, \quad ${}_{n|m}q_x = (l_{x+n} - l_{x+n+m})/l_x$, \quad $l_{[x]} \to l_{[x]+1} \to l_{[x]+2} = l_{x+2}$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{2. Fractional-Age Assumptions: UDD vs. Constant Force \exambadge{Apr 2026 Q3}}
+  \begin{block}{Comparing UDD and Constant Force on $0 < s < 1$}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      \textbf{Quantity} & \textbf{UDD (Linear $l_{x+s}$)} & \textbf{Constant Force ($\mu = -\ln p_x$)} \\
+      \midrule
+      Fractional death ${}_s q_x$ & $\mathbf{s \cdot q_x}$ & $\mathbf{1 - (p_x)^s} = 1 - e^{-\mu s}$ \\
+      Fractional survival ${}_s p_x$ & $\mathbf{1 - s\,q_x}$ & $\mathbf{(p_x)^s} = e^{-\mu s}$ \\
+      Force $\mu_{x+s}$ & $q_x/(1 - s q_x)$ (increasing!) & Constant $\mu = -\ln(1 - q_x)$ \\
+      Continuous bridge & $\bar{A}_x = (i/\delta)A_x$ (exact!) & $\bar{A}_x = \mu/(\mu + \delta)$ (if constant all ages) \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+  \begin{exampleblock}{Worked Example ($q_{60} = 0.012,\; s = 0.4$)}
+    UDD: ${}_{0.4} p_{60} = 1 - 0.4(0.012) = \mathbf{0.995200}$. \quad Constant Force: $\mu = 0.012073 \implies {}_{0.4} p_{60} = 0.988^{0.4} = \mathbf{0.995183}$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{3. ASSA Chief Examiner Traps (2025 -- 2026) \exambadge{Oct 2026 Q1}}
+  \begin{alertblock}{Never Lose Easy Marks to These Three Traps!}
+    \begin{enumerate}
+      \item \textbf{ASSA April 2026 Q3 (Fractional Ages on PMA92C20):} Never round $65.5$ to an integer age — explicitly apply Constant Force $(p_x)^s$ or UDD $1 - s q_x$!
+      \item \textbf{ASSA October 2026 Q1 (Select Duration Continuity):} After surviving $10$ years from $[40]$, continue from **ultimate age 50** (never restart $[50]$!).
+      \item \textbf{Conditional Fractional Death ${}_t q_{x+s}$:} Under UDD, ${}_t q_{x+s} = \dfrac{t\,q_x}{1 - s\,q_x}$ (conditional on surviving $s$!); under Constant Force, memorylessness gives $1 - (p_x)^t$.
+    \end{enumerate}
+  \end{alertblock}
+\end{frame}
+
+\end{document}

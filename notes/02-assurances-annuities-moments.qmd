@@ -1,0 +1,155 @@
+# Assurances, Annuities, Moments, $p$-thly & Varying Benefits {#sec-assurances-annuities}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** 1.2.4 – 1.2.8 (Part I: 20%) · **CM1 CMP:** Ch. 16 – 18 · **Slides:** [L02 PDF](slides-pdf/L02_Assurances_Annuities_Moments.pdf)
+:::
+
+Every pricing and reserving calculation in Part III rests on rapid, error-free valuation of **life assurances, life annuities, their second moments (variances), $p$-thly payment adjustments, and increasing/decreasing benefits**. **ASSA October 2026 Q5** explicitly noted that candidates lost heavy marks on **$K_x$ boundary conditions** and forgetting to subtract the square of the first moment when computing variance [@assa2027a213; @acted2019cm1; @assa2026reports].
+
+---
+
+## 2.1 Assurance & Annuity Present-Value Random Variables & Moments
+
+Let $v = (1+i)^{-1}$, $d = 1 - v = i/(1+i)$, and $\delta = \ln(1+i)$. For a life aged $x$ with continuous future lifetime $T_x$ and curtate future lifetime $K_x = \lfloor T_x \rfloor$:
+
+| Contract | PV Random Variable $Z$ or $Y$ | Expected Present Value (EPV) | Variance Formula (**Rule of Moments!**) |
+| :--- | :--- | :--- | :--- |
+| **Whole Life (EOY)** | $Z = v^{K_x + 1}$ | $A_x = \sum_{k=0}^\infty v^{k+1}\,{}_{k|}q_x$ | $\operatorname{Var}(Z) = {}^2 A_x - (A_x)^2$ |
+| **Whole Life (Immed.)** | $Z = v^{T_x}$ | $\bar{A}_x = \int_0^\infty v^t\,{}_t p_x \mu_{x+t}\,dt$ | $\operatorname{Var}(Z) = {}^2 \bar{A}_x - (\bar{A}_x)^2$ |
+| **Term Assurance ($n$)** | $Z = v^{K_x + 1}\mathbf{1}_{\{K_x < n\}}$ | $A^1_{x:\overline{n}|} = A_x - v^n\,{}_n p_x A_{x+n}$ | ${}^2 A^1_{x:\overline{n}|} - \bigl(A^1_{x:\overline{n}|}\bigr)^2$ |
+| **Pure Endowment ($n$)** | $Z = v^n \mathbf{1}_{\{K_x \ge n\}}$ | $A_{x:\overline{n}|}^{\;\;1} = {}_n E_x = v^n\,{}_n p_x$ | $v^{2n}\,{}_n p_x (1 - {}_n p_x)$ *(Bernoulli!)* |
+| **Endowment ($n$)** | $Z = v^{\min(K_x+1,\,n)}$ | $A_{x:\overline{n}|} = A^1_{x:\overline{n}|} + {}_n E_x$ | ${}^2 A_{x:\overline{n}|} - \bigl(A_{x:\overline{n}|}\bigr)^2$ |
+| **Annuity-Due ($\ddot{a}_x$)** | $Y = \ddot{a}_{\overline{K_x + 1}|} = \dfrac{1 - v^{K_x + 1}}{d}$ | $\ddot{a}_x = \dfrac{1 - A_x}{d} = 1 + a_x$ | $\operatorname{Var}(Y) = \dfrac{{}^2 A_x - (A_x)^2}{d^2}$ |
+| **Temporary Due ($\ddot{a}_{x:\overline{n}|}$)** | $Y = \ddot{a}_{\overline{\min(K_x+1,\,n)}|}$ | $\ddot{a}_{x:\overline{n}|} = \dfrac{1 - A_{x:\overline{n}|}}{d}$ | $\operatorname{Var}(Y) = \dfrac{{}^2 A_{x:\overline{n}|} - (A_{x:\overline{n}|})^2}{d^2}$ |
+| **Continuous Annuity ($\bar{a}_x$)** | $Y = \bar{a}_{\overline{T_x}|} = \dfrac{1 - v^{T_x}}{\delta}$ | $\bar{a}_x = \dfrac{1 - \bar{A}_x}{\delta}$ | $\operatorname{Var}(Y) = \dfrac{{}^2 \bar{A}_x - (\bar{A}_x)^2}{\delta^2}$ |
+
+::: {.callout-note}
+## Theorem 2.1 (Premium Conversion Relations & Rule of Moments)
+1. **Whole-Life & Endowment Bridges (Memorise Cold!):**
+   $$A_x = 1 - d\,\ddot{a}_x, \qquad \bar{A}_x = 1 - \delta\,\bar{a}_x, \qquad A_{x:\overline{n}|} = 1 - d\,\ddot{a}_{x:\overline{n}|}.$$
+   *(Warning: this linear bridge does **NOT** hold for a pure Term Assurance $A^1_{x:\overline{n}|}$ because $Z$ is $0$ on survival rather than $v^n$!)*
+2. **Rule of Moments:** To compute $\mathbb{E}[Z^2]$ for any assurance with benefit $1$ (indicator $0$ or $1$), simply **double the force of interest** ($\delta \to 2\delta$, i.e. $i' = (1+i)^2 - 1$, $v' = v^2$), giving ${}^2 A$. **CRITICAL:** Does *not* apply directly to increasing benefits $(IA)_x$ because $k^2 \ne k$!
+3. **Expected Accumulation (Syllabus 1.2.8):** Dividing an EPV by the pure endowment ${}_n E_x = v^n\,{}_n p_x$ accumulates cashflows to time $n$ conditional on survival (with benefit of survivorship!): $\ddot{s}_{x:\overline{n}|} = \ddot{a}_{x:\overline{n}|} / {}_n E_x$.
+:::
+
+---
+
+## 2.2 $p$-thly Annuities, Deferred/Guaranteed Annuities & Varying Benefits
+
+- **$p$-thly Annuity Approximations (UDD / 2-Term Woolhouse — ASSA Tables!):**
+  $$\ddot{a}_x^{(p)} \approx \ddot{a}_x - \frac{p - 1}{2p}, \qquad a_x^{(p)} \approx a_x + \frac{p - 1}{2p}, \qquad \bar{a}_x \approx \ddot{a}_x - \frac{1}{2} \approx a_x + \frac{1}{2}.$$
+  **Temporary $p$-thly annuity-due (CRITICAL difference — do NOT forget $(1 - {}_n E_x)$!):**
+  $$\ddot{a}_{x:\overline{n}|}^{(p)} \approx \ddot{a}_{x:\overline{n}|} - \frac{p - 1}{2p}\bigl(1 - v^n\,{}_n p_x\bigr).$$
+- **Guaranteed Annuity (guaranteed for $g$ years, then life):** $\ddot{a}_{\overline{x:\overline{g}|}} = \ddot{a}_{\overline{g}|} + v^g\,{}_g p_x \ddot{a}_{x+g}$.
+  - **Guaranteed Annuity Variance (2025 Handwritten Notes!):** For $a_{\overline{\max(K_x, n)}|} = \ddot{a}_{\overline{\max(K_x+1, n+1)}|} - 1$:
+    $$\operatorname{Var}\!\bigl(a_{\overline{\max(K_x, n)}|}\bigr) = \frac{1}{d^2}\left[v^{2(n+1)}\,{}_{n+1}q_x + {}_{n+1|}{}^2 A_x - \bigl(v^{n+1}\,{}_{n+1}q_x + {}_{n+1|}A_x\bigr)^2\right].$$
+  - **Continuous Annuity Fubini Proof:** $\mathbb{E}[\bar{a}_{\overline{T_x}|}] = \int_0^\infty \!\int_0^t v^m\,{}_t p_x\mu_{x+t}\,dm\,dt = \int_0^\infty v^m \bigl(\int_m^\infty {}_t p_x\mu_{x+t}\,dt\bigr)dm = \int_0^\infty v^m\,{}_m p_x\,dm$.
+- **Deferred Annuity (deferred $m$ years):** ${}_{m|}\ddot{a}_x = v^m\,{}_m p_x \ddot{a}_{x+m} = \ddot{a}_x - \ddot{a}_{x:\overline{m}|}$.
+- **Arithmetic Increasing & Decreasing Benefits:**
+  - Whole life increasing: $(IA)_x = \sum_{k=0}^\infty (k+1)v^{k+1}\,{}_{k|}q_x$ (tabulated in `AM92` at 4%!).
+  - **Decreasing Term Shortcut:** $(DA)^1_{x:\overline{n}|} + (IA)^1_{x:\overline{n}|} = (n + 1) A^1_{x:\overline{n}|}$!
+- **Compound Increasing Benefits (rate $j$ per annum):** Factor out $(1+j)^{-1}$ and evaluate at the **net effective interest rate** $i^* = \dfrac{1 + i}{1 + j} - 1$!
+
+---
+
+## 2.3 Worked Examples & Visualising Assurance/Annuity Timelines
+
+### Example 2.1 (Constant Force $\mu = 0.02, \delta = 0.05$)
+- $\bar{A}_x = \dfrac{\mu}{\mu + \delta} = \dfrac{0.02}{0.07} = \mathbf{0.285714}$, \quad ${}^2 \bar{A}_x = \dfrac{\mu}{\mu + 2\delta} = \dfrac{0.02}{0.12} = \mathbf{0.166667}$.
+- $\operatorname{Var}(v^{T_x}) = 0.166667 - 0.285714^2 = 0.085034 \implies \text{SD}(v^{T_x}) = \mathbf{0.291606}$.
+- $\bar{a}_x = \dfrac{1}{\mu + \delta} = \mathbf{14.2857}$, \quad $\text{SD}(\bar{a}_{\overline{T_x}|}) = \dfrac{0.291606}{0.05} = \mathbf{5.8321}$.
+
+### Example 2.2 (3-Year Discrete Term Assurance & Temporary Annuity-Due, $i = 5\%$)
+Given $q_x = 0.010, q_{x+1} = 0.012, q_{x+2} = 0.015$ at $i = 5\%$ ($v = 1/1.05$):
+- ${}_{0|}q_x = 0.010000$, ${}_{1|}q_x = 0.990(0.012) = 0.011880$, ${}_{2|}q_x = 0.990(0.988)(0.015) = 0.014672$.
+- $A^1_{x:\overline{3}|} = 0.010 v + 0.01188 v^2 + 0.014672 v^3 = \mathbf{0.032973}$.
+- ${}^2 A^1_{x:\overline{3}|} = 0.010 v^2 + 0.01188 v^4 + 0.014672 v^6 = \mathbf{0.029792} \implies \text{SD}(Z) = \sqrt{0.029792 - 0.032973^2} = \mathbf{0.169426}$.
+- $\ddot{a}_{x:\overline{3}|} = 1 + 0.990 v + 0.990(0.988)v^2 = \mathbf{2.830041}$.
+
+```{python}
+#| label: fig-assurances-annuities-timeline
+#| fig-cap: "Left: Sensitivity of $\\bar{A}_x$ and $\\mathrm{SD}(v^{T_x})$ to force of mortality $\\mu$ (at $\\delta=0.05$) — notice risk peaks at intermediate mortality! Right: Exact cashflow number line comparing Temporary Annuity-Due $\\ddot{a}_{x:\\overline{3}|}$ (payments at $t=0,1,2$) vs. 3-Year Term Assurance $A^1_{x:\\overline{3}|}$ (EOY payouts at $t=1,2,3$)."
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.2))
+
+# --- Panel 1: EPV & SD vs mu ---
+mu_grid = np.linspace(0.002, 0.20, 200)
+d_c = 0.05
+A_g  = mu_grid / (mu_grid + d_c)
+A2_g = mu_grid / (mu_grid + 2 * d_c)
+sd_g = np.sqrt(A2_g - A_g**2)
+ax1.plot(mu_grid, A_g, color=NAVY, lw=2.4, label="EPV $\\bar{A}_x = \\mu/(\\mu+\\delta)$")
+ax1.plot(mu_grid, sd_g, color=CRIMSON, lw=2.3, ls="--", label="SD $\\sqrt{{}^2\\bar{A}_x - \\bar{A}_x^2}$")
+ax1.axvline(0.02, color=TEAL, ls=":", lw=1.2, label="Worked Ex ($\\mu=0.02$)")
+ax1.scatter([0.02, 0.02], [0.285714, 0.291606], color=[NAVY, CRIMSON], zorder=5)
+ax1.set_title("Whole-Life Assurance Mean & Risk vs. $\\mu$ ($\\delta=5\\%$)", fontweight="bold", color=NAVY)
+ax1.set_xlabel("Force of Mortality $\\mu$")
+ax1.set_ylabel("Present Value per R1 Sum Assured")
+ax1.grid(alpha=0.25)
+ax1.legend(frameon=False, fontsize=8.4)
+
+# --- Panel 2: Actuarial Cashflow Number Line (n = 3) ---
+ax2.axhline(0, color=NAVY, lw=2.0)
+for t in [0, 1, 2, 3]:
+    ax2.plot([t, t], [-0.07, 0.07], color=NAVY, lw=1.8)
+    ax2.text(t, -0.18, f"$t = {t}$", ha="center", va="top", fontsize=9, fontweight="bold", color=NAVY)
+# Annuity-due arrows (upward, teal) at t=0,1,2
+for t, p_lbl in [(0, "$1$"), (1, "${}_1 p_x v$"), (2, "${}_2 p_x v^2$")]:
+    ax2.annotate("", xy=(t, 0.52), xytext=(t, 0.08), arrowprops=dict(arrowstyle="->", color=TEAL, lw=2.2))
+    ax2.text(t, 0.57, f"Due: {p_lbl}", ha="center", color=TEAL, fontsize=8.3, fontweight="bold")
+# Term assurance EOY arrows (downward, crimson) at t=1,2,3
+for t, q_lbl in [(1, "${}_{0|}q_x v$"), (2, "${}_{1|}q_x v^2$"), (3, "${}_{2|}q_x v^3$")]:
+    ax2.annotate("", xy=(t, -0.58), xytext=(t, -0.30), arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=2.2))
+    ax2.text(t, -0.72, f"Death: {q_lbl}", ha="center", color=CRIMSON, fontsize=8.1, fontweight="bold")
+
+ax2.set_title("3-Year Actuarial Timeline: $\\ddot{a}_{x:\\overline{3}|}$ vs. $A^1_{x:\\overline{3}|}$", fontweight="bold", color=NAVY)
+ax2.set_xlim(-0.55, 3.6)
+ax2.set_ylim(-0.92, 0.85)
+ax2.axis("off")
+
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## 2.4 Python Verification Lab & ASSA Chief Examiner Traps
+
+```{python}
+import numpy as np
+
+# 1. Continuous constant-force moments
+mu, delta = 0.02, 0.05
+Abar  = mu / (mu + delta)
+Abar2 = mu / (mu + 2 * delta)
+sd_A  = np.sqrt(Abar2 - Abar**2)
+abar  = 1.0 / (mu + delta)
+sd_a  = sd_A / delta
+
+# 2. 3-year discrete term assurance & temporary annuity-due
+i = 0.05; v = 1.0 / (1.0 + i)
+qs = [0.010, 0.012, 0.015]
+px = [1.0, 0.990, 0.990 * 0.988]
+probs = [px[k] * qs[k] for k in range(3)]
+A_term  = sum(probs[k] * v**(k + 1) for k in range(3))
+A2_term = sum(probs[k] * v**(2 * (k + 1)) for k in range(3))
+a_due3  = sum(px[k] * v**k for k in range(3))
+
+print(f"Cont (mu=0.02, d=0.05): Abar={Abar:.6f}, 2Abar={Abar2:.6f}, SD(v^T)={sd_A:.6f}")
+print(f"                        abar={abar:.4f}, SD(abar_T)={sd_a:.4f}")
+print(f"3yr Term (i=5%)       : A1={A_term:.6f}, 2A1={A2_term:.6f}, SD={np.sqrt(A2_term - A_term**2):.6f}, a_due3={a_due3:.6f}")
+```
+
+::: {.callout-warning}
+## High-Frequency ASSA A213a Traps (2025–2026 Examiners' Reports)
+1. **ASSA October 2026 Q5 (Boundary Conditions on $K_x$ & Missing $-A^2$!):** Always define $K_x$ explicitly (completed whole years lived) and state exact piecewise bounds (e.g. $K_x < n$ vs. $K_x \ge n$). Never leave $\mathbb{E}[Z^2] = {}^2 A$ as the variance — always subtract $(\mathbb{E}[Z])^2$!
+2. **Temporary $p$-thly Adjustment Trap (ASSA April 2026 Q4):** For $\ddot{a}_{x:\overline{n}|}^{(p)}$, you MUST multiply $\frac{p-1}{2p}$ by **$(1 - v^n\,{}_n p_x)$** — omitting $(1 - {}_n E_x)$ uses the whole-life formula on a temporary contract!
+3. **Premium Conversion on Term Assurances:** NEVER write $A^1_{x:\overline{n}|} = 1 - d\,\ddot{a}_{x:\overline{n}|}$! That identity gives the **Endowment** $A_{x:\overline{n}|}$ (which includes the pure endowment ${}_n E_x$); subtract ${}_n E_x$ to get the Term Assurance!
+:::

@@ -1,0 +1,51 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A213 $\cdot$ L08: Profit Testing \& Product Pricing}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 08 $\cdot$ PART III: PRICING \& RESERVING (60\%)}
+  {Cashflow Projections \& Profit Testing}
+  {Profit Vector, Profit Signature, NPV at RDR, Profit Margin \& Pricing}
+  {3.4 (CM1 CMP Ch. 24)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Profit Vector $\to$ Profit Signature $\to$ NPV \& Margin \sylref{Syl 3.4}}
+  \begin{block}{Core Cashflow Equations (Year $t = 1, \dots, n$)}
+    \begin{itemize}
+      \item \textbf{Profit Vector (per policy in force at START of year $t$):}
+        \[
+          \text{PRO}_t = ({}_{t-1} V + P_t - E_t)(1 + i_t) - (aq)^d_{x+t-1} S_t - (aq)^w_{x+t-1} \text{SV}_t - (ap)_{x+t-1}\,{}_t V.
+        \]
+      \item \textbf{Profit Signature (per policy ISSUED at $t = 0$):} $\text{PS}_t = {}_{t-1}(ap)_x \cdot \text{PRO}_t$.
+      \item \textbf{NPV \& Profit Margin at RDR $r$:}
+        \[
+          \text{NPV} = \sum_{t=1}^n \text{PS}_t (1 + r)^{-t}, \qquad \text{Profit Margin} = \frac{\text{NPV}}{\sum_{t=1}^n P_t\,{}_{t-1}(ap)_x (1 + r)^{-(t-1)}}.
+        \]
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{2. Worked Example (3-Year Profit Test) \& A213b CBA Traps \exambadge{A213b CBA}}
+  Annual premium $\text{R}1\,000$, $\text{PRO} = (-180, +140, +165)$, $q = (0.005, 0.006, 0.007)$, $\text{RDR} = 10\%$:
+  \begin{exampleblock}{Exact Verified Profit-Test Table}
+    \centering\footnotesize
+    \begin{tabular}{@{}ccccccc@{}}
+      \toprule
+      Year $t$ & ${}_{t-1} p_x$ & $\text{PRO}_t$ & $\text{PS}_t$ & $(1.1)^{-t}$ & PV Profit & PV Prem ($(1.1)^{-(t-1)}$) \\
+      \midrule
+      1 & 1.00000 & $-180.00$ & $-180.00$ & 0.90909 & $-163.64$ & $1\,000.00$ \\
+      2 & 0.99500 & $+140.00$ & $+139.30$ & 0.82645 & $+115.12$ & $904.55$ \\
+      3 & 0.98903 & $+165.00$ & $+163.19$ & 0.75131 & $+122.61$ & $817.38$ \\
+      \midrule
+      \textbf{Total} & — & — & — & — & \textbf{R74.09} & \textbf{R2\,721.93} (\textbf{Margin 2.72\%}) \\
+      \bottomrule
+    \end{tabular}
+  \end{exampleblock}
+  \begin{alertblock}{A213b Excel Traps}
+    Premiums discount by $(1+r)^{-(t-1)}$ (start of year!), profits by $(1+r)^{-t}$ (end of year!); multiply $\text{PRO}_t$ by ${}_{t-1}(ap)_x$ (NOT ${}_t(ap)_x$)!
+  \end{alertblock}
+\end{frame}
+
+\end{document}

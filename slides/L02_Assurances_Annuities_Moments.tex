@@ -1,0 +1,73 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A213 $\cdot$ L02: Assurances, Annuities \& Moments}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 02 $\cdot$ PART I: SINGLE DECREMENT MODELS (20\%)}
+  {Assurances, Annuities, Moments \& $p$-thly}
+  {EPV, Rule of Moments, Premium Conversion, $p$-thly Woolhouse \& Varying Benefits}
+  {1.2.4 -- 1.2.8 (CM1 CMP Ch. 16 -- 18)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Core EPV \& Variance Identities \exambadge{Oct 2026 Q5}}
+  \begin{block}{Present-Value Moments (Rule of Moments: Double $\delta \to 2\delta$)}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llll@{}}
+      \toprule
+      \textbf{Contract} & \textbf{PV Random Variable} & \textbf{EPV} & \textbf{Variance} \\
+      \midrule
+      Whole Life (EOY) & $v^{K_x + 1}$ & $A_x = 1 - d\,\ddot{a}_x$ & ${}^2 A_x - A_x^2$ \\
+      Endowment ($n$) & $v^{\min(K_x+1,\,n)}$ & $A_{x:\angl{n}} = 1 - d\,\ddot{a}_{x:\angl{n}}$ & ${}^2 A_{x:\angl{n}} - (A_{x:\angl{n}})^2$ \\
+      Term Assurance ($n$) & $v^{K_x+1}\mathbf{1}_{\{K_x < n\}}$ & $A^1_{x:\angl{n}} = A_{x:\angl{n}} - {}_n E_x$ & ${}^2 A^1_{x:\angl{n}} - (A^1_{x:\angl{n}})^2$ \\
+      Pure Endowment ($n$) & $v^n\mathbf{1}_{\{K_x \ge n\}}$ & ${}_n E_x = v^n\,{}_n p_x$ & $v^{2n}\,{}_n p_x(1 - {}_n p_x)$ \\
+      Annuity-Due & $\ddot{a}_{\angl{K_x + 1}} = (1 - v^{K_x+1})/d$ & $\ddot{a}_x = (1 - A_x)/d$ & $({}^2 A_x - A_x^2)/d^2$ \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+  \begin{exampleblock}{Worked Example (Constant Force $\mu = 0.02,\; \delta = 0.05$)}
+    $\bar{A}_x = \frac{0.02}{0.07} = \mathbf{0.285714}$, ${}^2\bar{A}_x = \frac{0.02}{0.12} = \mathbf{0.166667} \implies \text{SD}(v^T) = \mathbf{0.291606}$, $\bar{a}_x = \mathbf{14.2857}$, $\text{SD}(\bar{a}_{\angl{T}}) = \mathbf{5.8321}$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{2. $p$-thly Annuities, Varying Benefits \& 3-Year Term \exambadge{Apr 2026 Q4}}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{$p$-thly \& Varying Shortcuts}
+        \begin{itemize}
+          \item $\ddot{a}_x^{(p)} \approx \ddot{a}_x - \frac{p-1}{2p}$ \quad ($a_x^{(p)} \approx a_x + \frac{p-1}{2p}$)
+          \item \textbf{Temporary $p$-thly (CRITICAL!):}
+            \[
+              \ddot{a}_{x:\angl{n}}^{(p)} \approx \ddot{a}_{x:\angl{n}} - \frac{p-1}{2p}\bigl(1 - v^n\,{}_n p_x\bigr).
+            \]
+          \item Decreasing Term: $(DA)^1_{x:\angl{n}} + (IA)^1_{x:\angl{n}} = (n+1)A^1_{x:\angl{n}}$.
+          \item Compound increase $j$: use net rate $i^* = \frac{1+i}{1+j} - 1$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{exampleblock}{3-Year Discrete Term ($i = 5\%$)}
+        $q = (0.010, 0.012, 0.015)$:
+        \begin{itemize}
+          \item $A^1_{x:\angl{3}} = \mathbf{0.032973}$
+          \item ${}^2 A^1_{x:\angl{3}} = \mathbf{0.029792}$
+          \item $\text{SD}(Z) = \mathbf{0.169426}$
+          \item $\ddot{a}_{x:\angl{3}} = \mathbf{2.830041}$
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{3. ASSA Chief Examiner Traps (2025 -- 2026)}
+  \begin{alertblock}{High-Frequency Point-Losers}
+    \begin{enumerate}
+      \item \textbf{ASSA Oct 2026 Q5 ($K_x$ Definition \& Missing $-A^2$):} Explicitly define $K_x$ (completed whole years) and exact piecewise boundaries; always subtract $(A)^2$ from ${}^2 A$!
+      \item \textbf{ASSA Apr 2026 Q4 (Temporary $p$-thly):} Never omit $(1 - v^n\,{}_n p_x)$ on $\ddot{a}_{x:\angl{n}}^{(p)}$!
+      \item \textbf{No Premium Conversion on Term Assurances:} $1 - d\,\ddot{a}_{x:\angl{n}}$ is the \textbf{Endowment} $A_{x:\angl{n}}$, NOT $A^1_{x:\angl{n}}$!
+    \end{enumerate}
+  \end{alertblock}
+\end{frame}
+
+\end{document}

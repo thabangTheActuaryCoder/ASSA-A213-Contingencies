@@ -1,0 +1,56 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A213 $\cdot$ L09: Unit-Linked Contracts \& Zeroisation}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 09 $\cdot$ PART III: PRICING \& RESERVING (60\%)}
+  {Unit-Linked Funds \& Backward Zeroisation}
+  {Unit vs. Non-Unit Cashflows, Bid--Offer Spread, AMC \& Eliminating Negative CFs}
+  {3.5 (CM1 CMP Ch. 25)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Unit Fund vs. Non-Unit Fund Mechanics \exambadge{Oct 2026 Q4}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Unit Fund (Policyholder Account)}
+        \begin{itemize}
+          \item Investment in: $U_t^{\text{in}} = a_t(1 - b)P_t$.
+          \item Pre-charge EOY: $(\text{UF}_{t-1} + U_t^{\text{in}})(1+g)$.
+          \item AMC taken: $m \cdot \text{UF}_t^{\text{pre}}$.
+          \item Closing UF: $(1 - m)\text{UF}_t^{\text{pre}}$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Non-Unit Fund (Insurer Cashflow)}
+        \begin{itemize}
+          \item Start CF: $P_t\bigl[1 - a_t(1 - b)\bigr] - E_t$.
+          \item End CF before reserves:
+            \[
+              \text{NUCF}^{\text{start}}(1+i_{\text{nu}}) + \text{AMC}_t - q\max(S - \text{UF}_t, 0).
+            \]
+          \item \textbf{Oct 2026 Q4 Trap:} $a=95\%, b=5\% \implies$ non-unit share $= 1 - 0.95^2 = \mathbf{9.75\%}$, NOT $10\%$!
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{2. Backward Zeroisation Algorithm \& Worked Example \exambadge{Oct 2025 Q8}}
+  Work \textbf{STRICTLY BACKWARDS} from $t = n$ down to $t = 2$ (${}_n V^{\text{nu}} = 0$); \textbf{NEVER zeroise Year 1!}
+  \[
+    \widetilde{\text{CF}}_t = \text{CF}_t - (ap)_{x+t-1}\,{}_t V^{\text{nu}}, \qquad {}_{t-1} V^{\text{nu}} = \max\!\left(0,\; \frac{-\widetilde{\text{CF}}_t}{1 + i_{\text{nu}}}\right).
+  \]
+  \begin{exampleblock}{3-Year Zeroisation ($\text{CF} = (+120, -45, -80),\; i_{\text{nu}} = 4\%,\; q = (0.004, 0.005, 0.006),\; \text{RDR}=10\%$)}
+    \begin{itemize}
+      \item \textbf{Year 3:} ${}_2 V^{\text{nu}} = 80/1.04 = \mathbf{R76.92}$ ($\text{PRO}_3^{\text{zero}} = 0$).
+      \item \textbf{Year 2:} $\widetilde{\text{CF}}_2 = -45 - 0.995(76.9231) = \mathbf{-R121.54} \implies {}_1 V^{\text{nu}} = 121.5385/1.04 = \mathbf{R116.86}$ ($\text{PRO}_2^{\text{zero}} = 0$).
+      \item \textbf{Year 1:} $\text{PRO}_1^{\text{zero}} = 120 - 0.996(116.8639) = \mathbf{+R3.60}$.
+      \item \textbf{NPV Impact:} Drops from $\mathbf{R12.48}$ (unzeroised) to $\mathbf{R3.28}$ (zeroised) because $i_{\text{nu}} = 4\% < \text{RDR} = 10\%$!
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

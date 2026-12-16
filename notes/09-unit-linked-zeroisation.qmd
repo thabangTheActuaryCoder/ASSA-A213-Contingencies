@@ -1,0 +1,148 @@
+# Unit-Linked Contracts, Non-Unit Reserves & Zeroisation {#sec-unit-linked-zeroisation}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** 3.5 (Part III: 60%) · **CM1 CMP:** Ch. 25 · **Slides:** [L09 PDF](slides-pdf/L09_Unit_Linked_Zeroisation.pdf)
+:::
+
+Unit-linked profit testing and **zeroisation** of future negative non-unit cashflows appear on **almost every ASSA A213 sitting** — including **October 2026 Q4** (*unit fund vs. non-unit income from unallocated premiums & bid–offer spreads*), **October 2026 CBA Q1** (*15-year unit-linked endowment funding a retirement annuity at age 65 with advice fees*), and **October 2025 Q8** (*"Many students failed to approach the zeroisation aspect correctly"*) [@assa2027a213; @acted2019cm1; @assa2026reports].
+
+---
+
+## 9.1 Unit Fund vs. Non-Unit Fund Mechanics (ASSA Oct 2026 Q4!)
+
+Every unit-linked policy splits into **two separate accounts** tracked year by year:
+
+### 1. The Unit Fund (Owned by the Policyholder!)
+Let $P_t$ be the gross premium at start of year $t$, $a_t$ the **allocation percentage**, $b$ the **bid–offer spread** (e.g. $5\%$, so only $(1 - b)$ buys units at bid value!), $g$ the unit fund growth rate, and $m$ the **Annual Management Charge (AMC)** deducted at year-end:
+- **Allocated Investment into Unit Fund (start of yr $t$):** $U_t^{\text{in}} = a_t (1 - b) P_t$.
+- **Unit Fund Before Charge (end of yr $t$):** $\text{UF}_t^{\text{pre}} = \bigl(\text{UF}_{t-1} + U_t^{\text{in}}\bigr)(1 + g)$.
+- **AMC Transferred to Insurer (end of yr $t$):** $\text{AMC}_t = m \cdot \text{UF}_t^{\text{pre}}$ *(check question wording — occasionally charged on mid-year or before growth!)*.
+- **Closing Unit Fund (end of yr $t$):** $\text{UF}_t = (1 - m)\,\text{UF}_t^{\text{pre}}$.
+
+### 2. The Non-Unit Fund (The Insurer's Cashflow Account!)
+The insurer receives all **charges** and pays all **expenses** and **excess death/guarantee costs**:
+- **Start-of-Year Non-Unit Cashflow:**
+  $$\text{NUCF}_t^{\text{start}} = \underbrace{P_t - a_t(1 - b)P_t}_{\text{Unallocated prem} + \text{Bid–Offer spread!}} - E_t.$$
+  *(Check: $P_t(1 - a_t) + a_t b P_t = P_t\bigl[1 - a_t(1 - b)\bigr]$ — **ASSA Oct 2026 Q4** noted candidates frequently miscalculated this!)*
+- **Non-Unit Investment Income:** $I_t^{\text{nu}} = i_{\text{nu}} \cdot \text{NUCF}_t^{\text{start}}$.
+- **End-of-Year Non-Unit Cashflow ($\text{CF}_t$, before non-unit reserves):**
+  $$\text{CF}_t = \text{NUCF}_t^{\text{start}}(1 + i_{\text{nu}}) + \text{AMC}_t - q_{x+t-1} \cdot \max\!\bigl(S_t - \text{UF}_t,\; 0\bigr) - (aq)^w \cdot \text{Surrender Penalty/Cost}.$$
+  *(Crucial: on death, the unit fund $\text{UF}_t$ pays itself; the insurer's non-unit fund pays ONLY the **extra death cost** $\max(S_t - \text{UF}_t, 0)$!)*
+
+---
+
+## 9.2 Zeroisation of Future Negative Non-Unit Cashflows (ASSA Oct 2025 Q8!)
+
+Why must insurers hold **non-unit reserves**? If a future year $t \ge 2$ has a **negative** expected non-unit cashflow ($\text{CF}_t < 0$, e.g. rising mortality/expense costs outgrowing AMC near maturity), regulators prohibit relying on future shareholder capital injections — the insurer must **set up a non-unit reserve ${}_{t-1} V^{\text{nu}} > 0$** from earlier positive profits to **eliminate ("zeroise")** every negative cashflow after Year 1!
+
+::: {.callout-note}
+## Theorem 9.1 (Backward Zeroisation Algorithm — Works in Every A213a & A213b Exam!)
+Always work **STRICTLY BACKWARDS** from the final year $t = n$ down to $t = 2$ (using the **non-unit reserve interest rate $i_{\text{nu}}$** and **in-force survival probability $(ap)_{x+t-1}$**!):
+1. Start with terminal non-unit reserve ${}_n V^{\text{nu}} = 0$.
+2. For $t = n, n-1, \dots, 2$:
+   - Compute the pre-reserve year-$t$ cashflow (including the cost of setting up the year-end reserve ${}_t V^{\text{nu}}$ for survivors!):
+     $$\widetilde{\text{CF}}_t = \text{CF}_t - (ap)_{x+t-1}\,{}_t V^{\text{nu}}.$$
+   - If $\widetilde{\text{CF}}_t < 0$, establish a start-of-year-$t$ (end-of-year-$(t-1)$) non-unit reserve:
+     $${}_{t-1} V^{\text{nu}} = \frac{-\widetilde{\text{CF}}_t}{1 + i_{\text{nu}}} > 0 \implies \text{Zeroised } \text{PRO}_t^{\text{zero}} = 0!$$
+   - If $\widetilde{\text{CF}}_t \ge 0$, set ${}_{t-1} V^{\text{nu}} = 0$ and $\text{PRO}_t^{\text{zero}} = \widetilde{\text{CF}}_t$.
+3. In **Year 1** ($t = 1$): Do **NOT** zeroise Year 1! Year-1 profit $\text{PRO}_1^{\text{zero}} = \text{CF}_1 - (ap)_x\,{}_1 V^{\text{nu}}$ simply absorbs the cost of setting up ${}_1 V^{\text{nu}}$ (increasing **New Business Strain** if negative!).
+4. **Effect on NPV:** Because reserves earn $i_{\text{nu}}$ while shareholders discount at $\text{RDR } r > i_{\text{nu}}$, zeroisation **strictly REDUCES NPV**!
+:::
+
+---
+
+## 9.3 Worked Example: 3-Year Backward Zeroisation & Impact Visualisation
+
+### Example 9.1 (Step-by-Step Backward Zeroisation — Exact Verification)
+A 3-year unit-linked policy produces unzeroised expected non-unit cashflows $\text{CF} = (+120,\; -45,\; -80)$ per policy in force at the start of each year, with $i_{\text{nu}} = 4\%$, mortality $q = (0.004, 0.005, 0.006)$ (no lapses), and $\text{RDR} = 10\%$:
+1. **Year 3 ($t = 3$, ${}_3 V^{\text{nu}} = 0$):** $\text{CF}_3 = -80 < 0 \implies$ hold reserve at end of Year 2:
+   $${}_2 V^{\text{nu}} = \frac{80}{1.04} = \mathbf{R76.92}, \qquad \text{PRO}_3^{\text{zero}} = \mathbf{R0.00}.$$
+2. **Year 2 ($t = 2$):** Setting up ${}_2 V^{\text{nu}}$ for each survivor ($p_2 = 1 - 0.005 = 0.995$) makes adjusted Year-2 cashflow:
+   $$\widetilde{\text{CF}}_2 = -45 - 0.995(76.9231) = -45 - 76.5385 = \mathbf{-R121.54} < 0.$$
+   Hold reserve at end of Year 1:
+   $${}_1 V^{\text{nu}} = \frac{121.5385}{1.04} = \mathbf{R116.86}, \qquad \text{PRO}_2^{\text{zero}} = \mathbf{R0.00}.$$
+3. **Year 1 ($t = 1$):** Setting up ${}_1 V^{\text{nu}}$ for each survivor ($p_1 = 1 - 0.004 = 0.996$):
+   $$\text{PRO}_1^{\text{zero}} = 120 - 0.996(116.8639) = 120 - 116.3964 = \mathbf{+R3.60}.$$
+4. **NPV Comparison at $\text{RDR} = 10\%$:**
+   - **Unzeroised NPV:** $\frac{120}{1.1} + \frac{-45(0.996)}{1.1^2} + \frac{-80(0.996)(0.995)}{1.1^3} = 109.09 - 37.04 - 59.57 = \mathbf{R12.48}$.
+   - **Zeroised NPV:** $\frac{3.60}{1.1} + 0 + 0 = \mathbf{R3.28}$ *(opportunity cost of locking reserves at $4\% < 10\%$ RDR = R9.21!)*.
+
+```{python}
+#| label: fig-zeroisation-waterfall
+#| fig-cap: "Left: Unzeroised non-unit cashflows ($+120, -45, -80$) vs. Zeroised Profit Vector ($+3.60, 0, 0$) after establishing backward non-unit reserves ${}_1 V^{\\mathrm{nu}} = \\mathrm{R}116.86$ and ${}_2 V^{\\mathrm{nu}} = \\mathrm{R}76.92$. Right: Why zeroisation reduces NPV whenever $\\mathrm{RDR} > i_{\\mathrm{nu}} = 4\\%$ (crossover occurs right at $\\mathrm{RDR} = 4\\%$!)."
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+cf = np.array([120.0, -45.0, -80.0])
+q  = np.array([0.004, 0.005, 0.006])
+nu_i = 0.04
+V2 = 80.0 / (1 + nu_i)
+cf2_adj = cf[1] - (1 - q[1]) * V2
+V1 = -cf2_adj / (1 + nu_i)
+pro_z = np.array([cf[0] - (1 - q[0]) * V1, 0.0, 0.0])
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.2))
+
+x = np.arange(3); w = 0.34
+ax1.bar(x - w/2, cf, width=w, color=CRIMSON, alpha=0.82, edgecolor=NAVY, label="Unzeroised $\\mathrm{CF}_t$")
+ax1.bar(x + w/2, pro_z, width=w, color=TEAL, alpha=0.88, edgecolor=NAVY, label="Zeroised $\\mathrm{PRO}_t$")
+ax1.axhline(0, color=NAVY, lw=1.1)
+ax1.set_xticks(x); ax1.set_xticklabels(["Year 1", "Year 2", "Year 3"])
+ax1.set_title("Effect of Backward Zeroisation on Cashflows", fontweight="bold", color=NAVY)
+ax1.set_ylabel("Non-Unit Cashflow (R)")
+ax1.set_ylim(-100, 140)
+ax1.grid(axis="y", alpha=0.25)
+ax1.legend(frameon=False, fontsize=8.5)
+
+rdrs = np.linspace(0.01, 0.16, 120)
+inf = np.array([1.0, 1 - q[0], (1 - q[0]) * (1 - q[1])])
+npv_u = [np.sum(cf * inf * (1 + r)**(-np.array([1, 2, 3]))) for r in rdrs]
+npv_z = [pro_z[0] / (1 + r) for r in rdrs]
+ax2.plot(rdrs * 100, npv_u, color=CRIMSON, lw=2.3, ls="--", label="Unzeroised NPV")
+ax2.plot(rdrs * 100, npv_z, color=TEAL, lw=2.4, label="Zeroised NPV")
+ax2.axvline(4.0, color=GOLD, ls=":", lw=1.5, label="$\\mathrm{RDR} = i_{\\mathrm{nu}} = 4\\%$ (crossover!)")
+ax2.scatter([10.0, 10.0], [12.48, 3.28], color=[CRIMSON, TEAL], s=55, zorder=5)
+ax2.set_title("Zeroisation Cost: NPV vs. Risk Discount Rate", fontweight="bold", color=NAVY)
+ax2.set_xlabel("Risk Discount Rate $r$ (%)")
+ax2.set_ylabel("Net Present Value (R)")
+ax2.grid(alpha=0.25)
+ax2.legend(frameon=False, fontsize=8.4)
+
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## 9.4 Python Verification Lab & Excel Zeroisation Formula
+
+```{python}
+import numpy as np
+
+cf = np.array([120.0, -45.0, -80.0])
+nu_i = 0.04; q = np.array([0.004, 0.005, 0.006])
+V2 = max(0.0, -cf[2] / (1 + nu_i))
+cf2_adj = cf[1] - (1 - q[1]) * V2
+V1 = max(0.0, -cf2_adj / (1 + nu_i))
+pro_zero = np.array([cf[0] - (1 - q[0]) * V1, 0.0, 0.0])
+
+inf = np.array([1.0, 1 - q[0], (1 - q[0]) * (1 - q[1])])
+npv_unzero = np.sum(cf * inf * (1.10)**(-np.array([1, 2, 3])))
+npv_zero   = pro_zero[0] / 1.10
+
+print(f"V2 = R{V2:.2f},  cf2_adj = R{cf2_adj:.2f},  V1 = R{V1:.2f}")
+print(f"PRO_zero       = {np.round(pro_zero, 2)}")
+print(f"NPV unzeroised = R{npv_unzero:.2f}  vs.  NPV zeroised = R{npv_zero:.2f}")
+```
+
+::: {.callout-warning}
+## High-Frequency ASSA A213a & A213b Zeroisation Traps
+1. **ASSA October 2025 Q8 (Forgetting the Survival Factor $(1 - q_{t})$ When Carrying ${}_t V^{\text{nu}}$ Back One Year!):** To find $\widetilde{\text{CF}}_t$, you subtract **$(ap)_{x+t-1} \cdot {}_t V^{\text{nu}}$** (because only survivors at end of year $t$ need the reserve ${}_t V^{\text{nu}}$!), and THEN divide by **$(1 + i_{\text{nu}})$** (with NO survival factor on the division, because ${}_{t-1} V^{\text{nu}}$ is held per policy in force at the *start* of year $t$!).
+2. **Never Zeroise Year 1:** Negative Year-1 profit is normal **New Business Strain** financed by shareholder capital at issue — do NOT create a ${}_0 V^{\text{nu}}$!
+3. **ASSA October 2026 Q4 (Bid–Offer Spread Arithmetic):** If allocation is $95\%$ and bid–offer spread is $5\%$, the amount invested into the unit fund is $0.95 \times 0.95 = \mathbf{90.25\%}$ of $P$ (so non-unit income is $9.75\%$ of $P$, NOT $5\% + 5\% = 10\%$!).
+:::

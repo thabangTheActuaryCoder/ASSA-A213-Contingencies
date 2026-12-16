@@ -1,0 +1,222 @@
+# Past-Paper Blueprint, A213b Excel CBA Guide & 10 MCQ Drills {#sec-past-papers-cba}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** All Sections (1.1 – 3.5) · **CM1 CMP:** Ch. 13 – 25 · **Slides:** [L10 PDF](slides-pdf/L10_Past_Papers_CBA_Excel.pdf)
+:::
+
+This capstone chapter maps every chapter of your **2019 ActEd CM1 CMP (Part 2: Contingencies)** directly to the **2027 ASSA A213 Syllabus**, distils the **2019–2026 ASSA A213a (Written) and A213b (Excel CBA) Examiners' Reports**, provides a battle-tested **A213b Excel CBA Formula & Sheet-Design Playbook**, and closes with **10 interactive Python-verified MCQ drills** [@assa2027a213; @acted2019cm1; @assa2026reports].
+
+---
+
+## 10.1 2027 ASSA A213 Syllabus $\leftrightarrow$ 2019 ActEd CM1 CMP Crosswalk
+
+| ASSA A213 Syllabus Part & Weight | 2027 Codes | 2019 CM1 CMP Chapters | Study Notes Chapter |
+| :--- | :---: | :---: | :--- |
+| **Part I: Single Decrement Models (20%)** | `1.1 – 1.2.3` | Ch. 13 – 15 (Contracts, Life Tables, Select, Fractional) | [Ch. 1: Life Tables & Contracts](01-life-tables-fractional-ages-contracts.qmd) |
+| | `1.2.4 – 1.2.8` | Ch. 16 – 18 (Assurances, Annuities, Moments, $p$-thly) | [Ch. 2: Assurances, Annuities & Moments](02-assurances-annuities-moments.qmd) |
+| **Part II: Multiple Life & Decrement (20%)** | `2.1` | Ch. 20 (Joint-Life, Last-Survivor, Contingent, Reversionary) | [Ch. 3: Joint-Life & Last-Survivor](03-joint-life-last-survivor.qmd) |
+| | `2.2 – 2.3` | Ch. 19, 22 (Multi-State Health/CI, Multiple Decrements) | [Ch. 4: Multi-State & Multiple Decrement](04-multiple-state-multiple-decrement.qmd) |
+| **Part III: Pricing & Reserving (60%)** | `3.1` | Ch. 21 Pt 1 (Gross Premiums, Expenses, Future Loss $L_0$) | [Ch. 5: Gross Premiums & Future Loss](05-gross-premiums-future-loss.qmd) |
+| | `3.2` | Ch. 21 Pt 2 (Prospective, Retrospective, Recursive, Alterations) | [Ch. 6: Reserves & Alterations](06-prospective-retrospective-reserves.qmd) |
+| | `3.3` | Ch. 23 (DSAR, EDS, ADS, Mortality Profit — Assur./Ann./LS) | [Ch. 7: Mortality Profit & DSAR](07-mortality-profit-dsar.qmd) |
+| | `3.4` | Ch. 24 (Cashflow Projection, Profit Vector, Signature, NPV) | [Ch. 8: Profit Testing & Pricing](08-profit-testing-pricing.qmd) |
+| | `3.5` | Ch. 25 (Unit-Linked Non-Unit Reserves & Backward Zeroisation) | [Ch. 9: Unit-Linked & Zeroisation](09-unit-linked-zeroisation.qmd) |
+
+---
+
+## 10.2 2019–2026 ASSA A213a & A213b Recurring Question Blueprint
+
+| Recurring Archetype | Verified 2025–2026 ASSA Appearances | Exact Chief Examiner Differentiator |
+| :--- | :--- | :--- |
+| **1. Fractional-Age UDD vs. Constant Force** | **Apr 2026 Q3**, **Oct 2025 Q1** | Never round $x + 0.5$ to integer age; apply $(p_x)^s$ (CF) or $1 - s q_x$ (UDD) cleanly! |
+| **2. Select Table Duration Continuity** | **Oct 2026 Q1** | After surviving $10$ yrs from $[40]$, continue at **ultimate age 50** (never restart $[50]$!). |
+| **3. Curtate $K_x$ Variance & Moments** | **Oct 2026 Q5** | Define $K_x$ & boundary conditions explicitly; always subtract $(A)^2$ from ${}^2 A$! |
+| **4. Reversionary & Contingent Two-Life** | **Apr 2026 Q7**, **Oct 2026 Q3** | $\bar{A}^1_{xy} = \frac{\mu_x}{\mu_x+\mu_y+\delta}$; premiums cease on **first death** ($\bar{a}_{xy}$)! |
+| **5. Last-Survivor DSAR & Mortality Profit** | **Apr 2026 Q8** | Separate 2-alive vs. 1-alive cohorts; DSAR on first death is ${}_{t+1}V_y - {}_{t+1}V_{\overline{xy}}$! |
+| **6. Multiple Decrements & Timing** | **Apr 2026 Q2**, **Oct 2026 Q7**, **Apr 26 CBA Q1** | $(aq)_x^j = \frac{\mu^j}{\mu^\tau}(1 - e^{-\mu^\tau}) < q_x^j$; verify EOY vs. immediate benefit timing! |
+| **7. Prospective vs. Retrospective & Recursion** | **Apr 2026 Q5 & Q9**, **Oct 2026 Q2** | State all 3 equality conditions; divide by $p_{x+t}$ in recursion; check anti-selection on alterations! |
+| **8. Unit-Linked Cashflows & Zeroisation** | **Oct 2026 Q4**, **Oct 2025 Q8**, **Oct 26 CBA Q1** | Non-unit income $= P[1 - a(1-b)]$; zeroise strictly **backwards** from $t=n$ down to $t=2$! |
+
+---
+
+## 10.3 Complete ASSA A213b Computer-Based Excel Assignment (CBA) Playbook
+
+ASSA A213b is a **1 hour 45 minute (50-mark)** Excel modelling exam. Follow these non-negotiable examiner rules (explicitly stated on **April 2026 & October 2026 A213b scripts**):
+
+1. **Sheet Architecture:** Put each question on its own tab; create a clean **Parameters Box** at top-left (interest $i$, RDR $r$, allocation %, bid–offer spread, AMC, expenses, sum assured) and **NEVER hard-code numbers inside projection formulas**!
+2. **Essential Excel Formulas for Every A213b Model:**
+   - **Mortality lookup from life table:** `=INDEX($B$10:$B$100, MATCH(AgeCell, $A$10:$A$100, 0))`
+   - **In-force survival probability (start of year $t$):** Year 1 = `1`; Year $t \ge 2$: `=PrevInForce * (1 - Prev_aq_d - Prev_aq_w)`
+   - **Unit Fund end of year $t$:** `=(PrevUF + Prem * Alloc * (1 - BidOffer)) * (1 + g) * (1 - AMC)`
+   - **Non-Unit Excess Death Cost:** `=aq_d * MAX(SumAssured - EndUF, 0)`
+   - **Backward Zeroisation Reserve (${}_{t-1} V^{\text{nu}}$):** In final year row $n$, `${}_n V = 0`; in row $t$ (dragging **UPWARDS**!):
+     `=MAX(0, -(CF_t - ap_t * NextYearReserve) / (1 + i_nu))`
+   - **NPV & Profit Margin:**
+     - `NPV = SUMPRODUCT(ProfitSignatureRange, (1 + RDR)^(-YearRange))`
+     - `EPV_Prem = SUMPRODUCT(PremRange, InForceRange, (1 + RDR)^(-(YearRange - 1)))`
+     - `ProfitMargin = NPV / EPV_Prem`
+   - **Target-Margin Pricing:** Use **Data $\to$ What-If Analysis $\to$ Goal Seek** (Set `ProfitMargin` cell to target, By changing `Premium` cell) — and document the Goal Seek target clearly in a comment box!
+
+---
+
+## 10.4 Eight Universal A213 Exam Traps
+
+::: {.callout-warning}
+## Avoid These 8 Classic ASSA A213 Point-Losers!
+1. **Temporary $p$-thly Annuity Formula:** $\ddot{a}_{x:\overline{n}|}^{(p)} \approx \ddot{a}_{x:\overline{n}|} - \frac{p-1}{2p}\mathbf{(1 - v^n\,{}_n p_x)}$ — never drop $(1 - {}_n E_x)$!
+2. **Premium Conversion on Term Assurance:** $1 - d\,\ddot{a}_{x:\overline{n}|}$ equals the **Endowment** $A_{x:\overline{n}|}$, NOT the Term Assurance $A^1_{x:\overline{n}|}$!
+3. **Two-Life Last-Survivor Variance:** Use ${}^2 A_{\overline{xy}} = {}^2 A_x + {}^2 A_y - {}^2 A_{xy}$, then subtract $(A_{\overline{xy}})^2$ — never add/subtract variances!
+4. **Dependent vs. Independent Decrements:** $(aq)_x^j < q_x^j$ strictly whenever competing decrements exist!
+5. **Recursive Reserve Survivorship Factor:** Always divide by **$p_{x+t}$** when solving for ${}_{t+1}V$!
+6. **Annuity DSAR Sign:** For annuities, $\text{DSAR}$ is **NEGATIVE** ($-{}_{t+1}V$ in advance; $-(B + {}_{t+1}V)$ in arrear) — **more** deaths produce a mortality **profit**!
+7. **Profit Signature In-Force Indexing:** Multiply $\text{PRO}_t$ by **${}_{t-1}(ap)_x$** (start of year $t$), NOT ${}_t(ap)_x$!
+8. **Backward Zeroisation & Year 1:** Work **backwards** from $t = n$ to $t = 2$ at $i_{\text{nu}}$, and **NEVER** zeroise Year 1!
+:::
+
+---
+
+## 10.5 Ten Interactive ASSA A213 Exam Drills (With Distractor Autopsies)
+
+### Drill 1 — Fractional Age: Constant Force vs. UDD (Ch. 1 — Apr 2026 Q3)
+Given $q_{60} = 0.020$, what is ${}_{0.5} q_{60}$ under **Constant Force of Mortality**?
+- **A.** $0.009950$ · **B.** $0.010000$ · **C.** $0.010051$ · **D.** $0.020000$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: C ($0.010051$)**
+- $p_{60} = 0.980 \implies {}_{0.5} p_{60} = (0.980)^{0.5} = 0.989949 \implies {}_{0.5} q_{60} = 1 - 0.989949 = \mathbf{0.010051}$.
+- *Distractor B ($0.010000$)* is the UDD value ($0.5 \times 0.020$); remember ${}_s q_x^{\text{CF}} > {}_s q_x^{\text{UDD}}$ always for $0 < s < 1$!
+</details>
+
+### Drill 2 — Annuity-Due Variance via Rule of Moments (Ch. 2 — Oct 2026 Q5)
+Under a constant interest rate $i = 5\%$ ($d = 0.05/1.05$), a whole-life policy has $A_x = 0.30$ and ${}^2 A_x = 0.14$. What is $\text{SD}(\ddot{a}_{\overline{K_x + 1}|})$?
+- **A.** $0.2236$ · **B.** $4.4721$ · **C.** $4.6957$ · **D.** $7.8571$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: C ($4.6957$)**
+- $\text{SD}(v^{K_x+1}) = \sqrt{0.14 - 0.30^2} = \sqrt{0.05} = 0.223607$.
+- $\text{SD}(\ddot{a}_{\overline{K_x+1}|}) = \frac{0.223607}{0.05/1.05} = 0.223607 \times 21 = \mathbf{4.6957}$.
+- *Distractor B ($4.4721$)* divided by $i = 0.05$ instead of $d = 0.05/1.05$!
+</details>
+
+### Drill 3 — Contingent First-Death Assurance (Ch. 3 — Oct 2026 Q3)
+Independent lives $(x)$ and $(y)$ have constant forces $\mu_x = 0.02, \mu_y = 0.04$ with $\delta = 0.04$. What is $\bar{A}^1_{xy}$ (pays $1$ immediately if $(x)$ dies **before** $(y)$)?
+- **A.** $0.2000$ · **B.** $0.3333$ · **C.** $0.4000$ · **D.** $0.6000$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: A ($0.2000$)**
+- $\bar{A}^1_{xy} = \dfrac{\mu_x}{\mu_x + \mu_y + \delta} = \dfrac{0.02}{0.02 + 0.04 + 0.04} = \dfrac{0.02}{0.10} = \mathbf{0.2000}$.
+- *Distractor B ($0.3333$)* ignored $\delta$ ($\frac{\mu_x}{\mu_x+\mu_y}$ = undiscounted probability); *D ($0.6000$)* computed $\bar{A}_{xy}$ (either dies first)!
+</details>
+
+### Drill 4 — Reversionary Annuity Identity (Ch. 3 — Apr 2026 Q7)
+Given $\ddot{a}_x = 14.0$, $\ddot{a}_y = 12.0$, and $\ddot{a}_{xy} = 10.5$, what is the EPV of a reversionary annuity payable to $(y)$ after $(x)$ dies ($\ddot{a}_{x|y}$)?
+- **A.** $1.5$ · **B.** $3.5$ · **C.** $15.5$ · **D.** $2.0$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: A ($1.5$)**
+- $\ddot{a}_{x|y} = \ddot{a}_y - \ddot{a}_{xy} = 12.0 - 10.5 = \mathbf{1.5}$.
+- *Distractor B ($3.5$)* computed $\ddot{a}_{y|x} = \ddot{a}_x - \ddot{a}_{xy}$ (wrong survivor!); *C ($15.5$)* is $\ddot{a}_{\overline{xy}}$!
+</details>
+
+### Drill 5 — Multiple Decrement Dependent Rate (Ch. 4 — Apr 2026 Q2)
+Under constant forces $\mu^d = 0.02$ and $\mu^w = 0.08$, what is the **dependent** death probability $(aq)^d$?
+- **A.** $0.019033$ · **B.** $0.019801$ · **C.** $0.020000$ · **D.** $0.095163$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: A ($0.019033$)**
+- $\mu^\tau = 0.10 \implies (aq) = 1 - e^{-0.10} = 0.095163 \implies (aq)^d = \frac{0.02}{0.10}(0.095163) = \mathbf{0.019033}$.
+- *Distractor B ($0.019801$)* is the independent rate $1 - e^{-0.02}$!
+</details>
+
+### Drill 6 — Whole-Life Net Reserve Ratio Shortcut (Ch. 6)
+A whole-life policy ($S = \text{R}200\,000$) has $\ddot{a}_x = 16.0$ at issue and $\ddot{a}_{x+10} = 12.0$ at duration $10$ (same basis). What is ${}_{10} V_x$?
+- **A.** $\text{R}40\,000$ · **B.** $\text{R}50\,000$ · **C.** $\text{R}66\,667$ · **D.** $\text{R}150\,000$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: B ($\text{R}50\,000$)**
+- ${}_{10} V_x = S\bigl(1 - \frac{\ddot{a}_{x+10}}{\ddot{a}_x}\bigr) = 200\,000\bigl(1 - \frac{12}{16}\bigr) = 200\,000(0.25) = \mathbf{R50\,000}$!
+- *Distractor D ($\text{R}150\,000$)* forgot `$1 -$` and computed $S(\ddot{a}_{x+10}/\ddot{a}_x)$!
+</details>
+
+### Drill 7 — Recursive Reserve Equation (Ch. 6 — Apr 2026 Q9 & Oct 2026 Q2)
+At $t = 4$, ${}_4 V = \text{R}40\,000$, $G = \text{R}5\,000$, $e = \text{R}0$, $i = 4\%$, $q_{x+4} = 0.01$, and $S = \text{R}100\,000$. What is ${}_5 V$?
+- **A.** $\text{R}45\,800.00$ · **B.** $\text{R}46\,262.63$ · **C.** $\text{R}46\,800.00$ · **D.** $\text{R}47\,272.73$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: B ($\text{R}46\,262.63$)**
+- $(40\,000 + 5\,000)(1.04) = 46\,800 = 0.01(100\,000) + 0.99\,{}_5 V \implies {}_5 V = \frac{45\,800}{0.99} = \mathbf{R46\,262.63}$.
+- *Distractor A ($\text{R}45\,800$)* forgot to divide by $p_{x+4} = 0.99$!
+</details>
+
+### Drill 8 — Annuity-in-Arrear Mortality Profit (Ch. 7)
+A portfolio of $N = 200$ immediate life annuities payable in **arrear** ($B = \text{R}20\,000$/yr, ${}_{t+1} V = \text{R}230\,000$, $q = 0.03$) experiences $\theta = 9$ deaths (expected $= 6$). What is the **Mortality Profit**?
+- **A.** $-\text{R}750\,000$ · **B.** $+\text{R}690\,000$ · **C.** $+\text{R}750\,000$ · **D.** $-\text{R}690\,000$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: C ($+\text{R}750\,000$)**
+- In arrear, death saves BOTH $B$ and ${}_{t+1}V \implies \text{DSAR} = -(20\,000 + 230\,000) = -250\,000$.
+- $\text{MP} = (N q - \theta)\text{DSAR} = (6 - 9)(-250\,000) = \mathbf{+R750\,000}$!
+- *Distractor B ($+\text{R}690\,000$)* forgot the saved EOY annuity payment $B = \text{R}20\,000$!
+</details>
+
+### Drill 9 — Profit Signature & NPV Discounting (Ch. 8)
+A 2-year policy has $\text{PRO} = (-100, +250)$, $q_0 = 0.02$, and $\text{RDR} = 10\%$. What is the **NPV** at $t = 0$?
+- **A.** $\text{R}111.57$ · **B.** $\text{R}115.70$ · **C.** $\text{R}127.27$ · **D.** $\text{R}108.43$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: A ($\text{R}111.57$)**
+- $\text{PS}_1 = 1.0(-100) = -100$, $\text{PS}_2 = (1 - 0.02)(250) = 245$.
+- $\text{NPV} = \frac{-100}{1.10} + \frac{245}{1.10^2} = -90.909 + 202.479 = \mathbf{R111.57}$.
+- *Distractor B ($\text{R}115.70$)* forgot the survival factor $0.98$ on Year 2!
+</details>
+
+### Drill 10 — Unit-Linked Non-Unit Income & Backward Zeroisation (Ch. 9 — Oct 2026 Q4 & Oct 2025 Q8)
+A unit-linked policy has allocation $96\%$, bid–offer spread $5\%$, and a final-year negative non-unit cashflow of $-\text{R}104$ at $i_{\text{nu}} = 4\%$. What percentage of premium enters the **non-unit fund** at $t = 0$, and what is ${}_{n-1} V^{\text{nu}}$?
+- **A.** $9.00\%$; $\text{R}100.00$ · **B.** $8.80\%$; $\text{R}100.00$ · **C.** $8.80\%$; $\text{R}108.16$ · **D.** $9.00\%$; $\text{R}104.00$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: B ($8.80\%$; $\text{R}100.00$)**
+- Unit investment $= 0.96 \times (1 - 0.05) = 0.912 \implies$ Non-unit share $= 1 - 0.912 = \mathbf{8.80\%}$!
+- Backward zeroisation reserve: ${}_{n-1} V^{\text{nu}} = 104 / 1.04 = \mathbf{R100.00}$!
+- *Distractor A ($9.00\%$)* naively added $4\% + 5\%$ instead of $1 - (0.96)(0.95)$!
+</details>
+
+---
+
+## 10.6 Python Verification of All 10 MCQ Drills
+
+```{python}
+import numpy as np
+
+d1 = 1 - (1 - 0.020) ** 0.5
+d2 = np.sqrt(0.14 - 0.30**2) / (0.05 / 1.05)
+d3 = 0.02 / (0.02 + 0.04 + 0.04)
+d4 = 12.0 - 10.5
+d5 = (0.02 / 0.10) * (1 - np.exp(-0.10))
+d6 = 200_000 * (1 - 12.0 / 16.0)
+d7 = (45_000 * 1.04 - 0.01 * 100_000) / 0.99
+d8 = (200 * 0.03 - 9) * (-(20_000 + 230_000))
+d9 = -100 / 1.10 + (0.98 * 250) / (1.10 ** 2)
+d10_pct, d10_res = (1 - 0.96 * 0.95) * 100, 104.0 / 1.04
+
+print(f"Drill 1 0.5q60_CF   = {d1:.6f}")
+print(f"Drill 2 SD(a_due)   = {d2:.4f}")
+print(f"Drill 3 A1_xy       = {d3:.4f}")
+print(f"Drill 4 a_x|y       = {d4:.2f}")
+print(f"Drill 5 (aq)^d      = {d5:.6f}")
+print(f"Drill 6 10V_x       = R{d6:,.2f}")
+print(f"Drill 7 5V_rec      = R{d7:,.2f}")
+print(f"Drill 8 Annuity MP  = R{d8:+,.2f}")
+print(f"Drill 9 NPV         = R{d9:.2f}")
+print(f"Drill 10 NU%, V_n-1 = {d10_pct:.2f}%, R{d10_res:.2f}")
+```

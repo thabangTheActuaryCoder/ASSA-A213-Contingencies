@@ -1,0 +1,48 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A213 $\cdot$ L05: Gross Premiums \& Future Loss $L_0$}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 05 $\cdot$ PART III: PRICING \& RESERVING (60\%)}
+  {Gross Premiums \& Future Loss RV $L_0$}
+  {Equivalence Principle, Expense Structures, Variance of $L_0$ \& Percentile Pricing}
+  {3.1 (CM1 CMP Ch. 21 Part 1)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Future Loss $L_0$, Expenses \& Variance Formula \sylref{Syl 3.1}}
+  \[
+    L_0 = \text{PV(Benefits)} + \text{PV(Expenses)} - \text{PV(Gross Premiums)}, \qquad \mathbb{E}[L_0] = 0 \;\;(\text{Equivalence Principle}).
+  \]
+  \begin{block}{Whole-Life \& Endowment Variance of $L_0$ (With Expenses!)}
+    \begin{itemize}
+      \item \textbf{Net Whole Life:} $\operatorname{Var}(L_0) = \left(S + \dfrac{P}{d}\right)^2 \bigl({}^2 A_x - A_x^2\bigr)$.
+      \item \textbf{Gross Whole Life} (initial $I$, renewal $e_f + e_p G$ from yr 2, claim $E_d$):
+        \[
+          \operatorname{Var}(L_0) = \left(S + E_d + \frac{(1 - e_p)G - e_f}{d}\right)^2 \bigl({}^2 A_x - A_x^2\bigr).
+        \]
+      \item \textbf{Portfolio CLT ($N$ i.i.d.):} $L_{\text{tot}} \approx N\bigl(N\mathbb{E}[L_0],\; N\operatorname{Var}(L_0)\bigr)$.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{2. Worked Example \& ASSA Chief Examiner Traps}
+  \begin{exampleblock}{Whole Life ($S = \text{R}100\,000,\; A_x = 0.35,\; {}^2 A_x = 0.18,\; i = 5\%$)}
+    Initial $\text{R}500 + 25\% G$, renewal $\text{R}50 + 4\% G$ (from yr 2), claim $\text{R}300$:
+    \begin{itemize}
+      \item $\ddot{a}_x = \frac{1 - 0.35}{0.05/1.05} = \mathbf{13.6500}$, \quad $P_{\text{net}} = \mathbf{R2\,564.10}$.
+      \item Gross premium $G$: $[13.65 - 0.25 - 0.04(12.65)]G = 35\,105 + 500 + 632.50 \implies G = \mathbf{R2\,810.42}$.
+      \item Net future loss risk: $\text{SD}(L_0^{\text{net}}) = \mathbf{R36\,891.01}$.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{alertblock}{Chief Examiner Traps}
+    \begin{enumerate}
+      \item \textbf{Renewal Expense Year-1 Trap:} ``After the first'' $\implies (\ddot{a}_x - 1)$; ``all years'' $\implies \ddot{a}_x$!
+      \item \textbf{Deterministic $t = 0$ Cashflows:} Initial expenses $I$ shift $\mathbb{E}[L_0]$ but add \textbf{ZERO} to $\operatorname{Var}(L_0)$!
+      \item \textbf{Term Assurance Variance:} Cannot use $(S + P/d)^2({}^2 A^1 - (A^1)^2)$ directly because $Z$ and $Y$ differ on survival!
+    \end{enumerate}
+  \end{alertblock}
+\end{frame}
+
+\end{document}

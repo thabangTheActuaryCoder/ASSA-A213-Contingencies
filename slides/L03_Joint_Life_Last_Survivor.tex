@@ -1,0 +1,66 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A213 $\cdot$ L03: Joint-Life \& Last-Survivor Functions}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 03 $\cdot$ PART II: MULTIPLE LIFE \& DECREMENT (20\%)}
+  {Joint-Life, Last-Survivor \& Contingent}
+  {Inclusion--Exclusion Identities, Reversionary Annuities \& First-Death Assurances}
+  {2.1 (CM1 CMP Ch. 20)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Joint-Life ($xy$) vs. Last-Survivor ($\overline{xy}$) \sylref{Syl 2.1}}
+  For two independent lives $T_x \perp T_y$:
+  \begin{itemize}
+    \item \textbf{Joint-Life ($xy$, fails on FIRST death):} ${}_t p_{xy} = {}_t p_x\,{}_t p_y$, \quad $\mu_{x+t:y+t} = \mu_{x+t} + \mu_{y+t}$.
+    \item \textbf{Last-Survivor ($\overline{xy}$, fails on SECOND death):} ${}_t q_{\overline{xy}} = {}_t q_x\,{}_t q_y$, \quad ${}_t p_{\overline{xy}} = {}_t p_x + {}_t p_y - {}_t p_{xy}$.
+  \end{itemize}
+  \begin{block}{Inclusion--Exclusion Identities (Also Valid Temporary \& Continuous!)}
+    \[
+      \ddot{a}_{\overline{xy}} = \ddot{a}_x + \ddot{a}_y - \ddot{a}_{xy}, \qquad A_{\overline{xy}} = A_x + A_y - A_{xy}, \qquad {}^2 A_{\overline{xy}} = {}^2 A_x + {}^2 A_y - {}^2 A_{xy}.
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{2. Reversionary Annuities \& Contingent Assurances \exambadge{Oct 2026 Q3}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Key Two-Life Formulas}
+        \begin{itemize}
+          \item \textbf{Reversionary ($y$ after $x$, Apr 26 Q7):}
+            $\ddot{a}_{x|y} = \ddot{a}_y - \ddot{a}_{xy}$.
+          \item \textbf{Reducing to $k$ on 1st death:}
+            $(1-k)\ddot{a}_{xy} + k\,\ddot{a}_{\overline{xy}}$.
+          \item \textbf{Contingent 1st death (Oct 26 Q3):}
+            $\bar{A}^1_{xy} = \int_0^\infty v^t\,{}_t p_x\,{}_t p_y\,\mu_{x+t}\,dt$.
+          \item \textbf{Constant-Force Shortcut:}
+            $\bar{A}^1_{xy} = \dfrac{\mu_x}{\mu_x + \mu_y + \delta}$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Worked Example ($\mu_x=0.02, \mu_y=0.03, \delta=0.05$)}
+        \begin{itemize}
+          \item $\bar{a}_x = \mathbf{14.2857}$, $\bar{a}_y = \mathbf{12.5000}$, $\bar{a}_{xy} = \mathbf{10.0000}$.
+          \item $\bar{a}_{\overline{xy}} = \mathbf{16.7857}$.
+          \item Reversionary $\bar{a}_{x|y} = \mathbf{2.5000}$.
+          \item Contingent $\bar{A}^1_{xy} = \frac{0.02}{0.10} = \mathbf{0.200000}$.
+          \item Last-survivor $\bar{A}_{\overline{xy}} = \mathbf{0.160714}$.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{3. ASSA Chief Examiner Traps (2025 -- 2026)}
+  \begin{alertblock}{Avoid These Two-Life Point-Losers}
+    \begin{enumerate}
+      \item \textbf{ASSA Oct 2026 Q3 (Premium Ceases on First Death!):} On a contingent assurance $\bar{A}^1_{xy}$ or reversionary annuity $\bar{a}_{x|y}$, premiums are payable ONLY while \textbf{both} are alive ($\bar{a}_{xy}$), NOT $\bar{a}_x$!
+      \item \textbf{Last-Survivor Variance:} Never add/subtract variances ($\operatorname{Var}(v^{T_{\overline{xy}}}) \ne \operatorname{Var}_x + \operatorname{Var}_y - \operatorname{Var}_{xy}$); compute ${}^2 A_{\overline{xy}} = {}^2 A_x + {}^2 A_y - {}^2 A_{xy}$, then subtract $(A_{\overline{xy}})^2$!
+    \end{enumerate}
+  \end{alertblock}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,63 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A213 $\cdot$ L07: Death Strain at Risk \& Mortality Profit}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 07 $\cdot$ PART III: PRICING \& RESERVING (60\%)}
+  {Death Strain at Risk \& Mortality Profit}
+  {DSAR, EDS, ADS, Assurances vs. Annuities \& Last-Survivor Mortality Profit}
+  {3.3 (CM1 CMP Ch. 23)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. DSAR, EDS, ADS \& Contract-Type Signs \sylref{Syl 3.3}}
+  $\text{EDS} = N q_{x+t}\,\text{DSAR}_{t+1}$, \quad $\text{ADS} = \theta\,\text{DSAR}_{t+1}$, \quad $\text{Mortality Profit} = \text{EDS} - \text{ADS} = (N q_{x+t} - \theta)\text{DSAR}_{t+1}$.
+  \begin{block}{DSAR Formulas (Always Use END-of-Year Reserve ${}_{t+1} V$!)}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lcl@{}}
+      \toprule
+      \textbf{Contract Type} & \textbf{$\text{DSAR}_{t+1}$} & \textbf{Effect of Fewer Deaths ($\theta < Nq$)} \\
+      \midrule
+      Assurance (EOY Death Benefit $S$) & $S - {}_{t+1} V$ ($> 0$) & \textbf{Mortality Profit ($> 0$)} \\
+      Assurance (Immediate Death $S$) & $S(1+i)^{1/2} - {}_{t+1} V$ & \textbf{Mortality Profit ($> 0$)} \\
+      Annuity Payable in Advance & $\mathbf{-{}_{t+1} V}$ ($< 0$) & \textbf{Mortality LOSS ($< 0$ — Longevity Risk!)} \\
+      Annuity Payable in Arrear ($B$) & $\mathbf{-(B + {}_{t+1} V)}$ ($< 0$) & \textbf{Mortality LOSS ($< 0$ — Saves $B$ + ${}_{t+1}V$!)} \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+  \begin{alertblock}{Last-Survivor DSAR (ASSA April 2026 Q8!)}
+    Starting with \textbf{both} alive: if only $(x)$ dies, $\text{DSAR} = {}_{t+1}V_y - {}_{t+1}V_{\overline{xy}}$; if both die, $\text{DSAR} = S - {}_{t+1}V_{\overline{xy}}$!
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{2. Worked Examples: Assurance vs. Annuity Natural Hedge}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Whole-Life Assurance ($N=1\,000$)}
+        $S = \text{R}500\text{k},\; {}_5 V = \text{R}120\text{k},\; q = 0.008,\; \theta = 6$:
+        \begin{itemize}
+          \item $\text{DSAR} = \mathbf{+R380\,000}$
+          \item $\text{EDS} = \mathbf{R3\,040\,000}$ (8 exp. deaths)
+          \item $\text{ADS} = \mathbf{R2\,280\,000}$ (6 actual)
+          \item $\text{MP} = \mathbf{+R760\,000}$ (Profit!)
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Life Annuity-Due ($N=500$)}
+        ${}_5 V = \text{R}480\text{k},\; q = 0.020,\; \theta = 12$:
+        \begin{itemize}
+          \item $\text{DSAR} = \mathbf{-R480\,000}$
+          \item $\text{EDS} = \mathbf{-R4\,800\,000}$ (10 exp. deaths)
+          \item $\text{ADS} = \mathbf{-R5\,760\,000}$ (12 actual)
+          \item $\text{MP} = \mathbf{+R960\,000}$ (Profit!)
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{6pt}
+  \textbf{Exam Trap:} Never use start-of-year ${}_t V$ in DSAR, and never forget the saved EOY payment $B$ on an annuity in arrear!
+\end{frame}
+
+\end{document}

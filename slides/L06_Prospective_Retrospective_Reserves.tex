@@ -1,0 +1,42 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A213 $\cdot$ L06: Prospective, Retrospective \& Recursive Reserves}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 06 $\cdot$ PART III: PRICING \& RESERVING (60\%)}
+  {Prospective, Retrospective \& Recursive Reserves}
+  {Equality Conditions, Thiele's Equation, Policy Alterations \& Paid-Up Values}
+  {3.2 (CM1 CMP Ch. 21 Part 2)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Prospective vs. Retrospective \& Equality Conditions \exambadge{Apr 2026 Q9}}
+  \begin{block}{Definitions at Duration $t$ (Age $x + t$)}
+    \begin{itemize}
+      \item \textbf{Prospective (${}_t V^{\text{prosp}}$):} $\text{EPV}_{x+t}(\text{Future Benefits + Expenses}) - \text{EPV}_{x+t}(\text{Future Premiums})$.
+      \item \textbf{Retrospective (${}_t V^{\text{retro}}$):} $\bigl[\text{EPV}_x(\text{Past Premiums}) - \text{EPV}_x(\text{Past Ben. + Exp.})\bigr] / (v^t\,{}_t p_x)$.
+      \item \textbf{Whole-Life Net Shortcut:} ${}_t V_x = S\bigl(1 - \ddot{a}_{x+t}/\ddot{a}_x\bigr)$.
+    \end{itemize}
+  \end{block}
+  \begin{alertblock}{Three Mandatory Conditions for ${}_t V^{\text{prosp}} = {}_t V^{\text{retro}}$}
+    (1) Same valuation basis in both; (2) Exact same basis used to price original premium; (3) Original premium set by the \textbf{Equivalence Principle} (${}_0 V = 0$).
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{2. Recursive Reserve Equation, Alterations \& Worked Examples \exambadge{Oct 2026 Q2}}
+  \begin{block}{Annual Recursive Relation \& Thiele's Equation}
+    \[
+      \bigl({}_t V + G - e\bigr)(1 + i) = q_{x+t}(S + E_d) + p_{x+t}\,{}_{t+1} V, \qquad \frac{d}{dt}\,{}_t V = \delta\,{}_t V + (G - e) - \mu_{x+t}(S - {}_t V).
+    \]
+  \end{block}
+  \begin{exampleblock}{Exact Verified Examples (10-Yr Endowment $S=\text{R}100\text{k}, i=5\%$)}
+    \begin{itemize}
+      \item \textbf{Prospective ($A_{x:\angl{10}}=0.62, A_{x+5:\angl{5}}=0.79$):} $P = \mathbf{R7\,769.42} \implies {}_5 V = \mathbf{R44\,736.84}$.
+      \item \textbf{Recursive (${}_4 V = 38\text{k}, G = 8.5\text{k}, e = 200, q = 0.006$):} $(46\,300)(1.05) - 600 = 0.994\,{}_5 V \implies {}_5 V = \mathbf{R48\,304.83}$.
+      \item \textbf{Alterations (Apr 2026 Q5):} Equate ${}_t V_{\text{old}} - E_{\text{alt}} = {}_t V_{\text{new}}$; underwrite if death cover rises (anti-selection!).
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

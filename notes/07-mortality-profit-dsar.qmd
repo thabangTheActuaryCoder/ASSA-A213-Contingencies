@@ -1,0 +1,135 @@
+# Death Strain at Risk (DSAR) & Mortality Profit {#sec-mortality-profit}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** 3.3 (Part III: 60%) · **CM1 CMP:** Ch. 23 · **Slides:** [L07 PDF](slides-pdf/L07_Mortality_Profit_DSAR.pdf)
+:::
+
+Mortality profit analysis decomposes whether actual death experience in a policy year was **financially favourable or unfavourable** relative to the insurer's reserving basis. **ASSA April 2026 Q8** tested **last-survivor death strain and mortality profit**, explicitly noting it as one of the hardest discriminators on the paper [@assa2027a213; @acted2019cm1; @assa2026reports].
+
+---
+
+## 7.1 DSAR, EDS, ADS & Mortality Profit Across Contract Types
+
+For a single policy in year $t+1$ (from duration $t$ to $t+1$, age $x+t$):
+- **Death Strain at Risk ($\text{DSAR}_{t+1}$):** The *extra* financial payout required at the end of the year if the policyholder dies during year $t+1$, **net of the year-end reserve ${}_{t+1}V$ (and any end-of-year survival benefit $R$!) that is released**!
+  $$\text{DSAR}_{t+1} = \text{Death Benefit Paid} - {}_{t+1} V \qquad \bigl(\text{with survival benefit } R\text{: } \text{DSAR}_{t+1} = S - ({}_{t+1} V + R)\bigr).$$
+  *(From your 2025 handwritten notes: by convention, an end-of-year survival benefit $R$ is included in ${}_t V$ but NOT in ${}_{t+1} V$, so $({}_t V + P)(1+i) = q_{x+t}S + p_{x+t}({}_{t+1}V + R) = ({}_{t+1}V + R) + q_{x+t}\bigl[S - ({}_{t+1}V + R)\bigr]$!)*
+- **Expected Death Strain ($\text{EDS}$):** Expected total death strain across a cohort of $N$ lives in force at start of year $t+1$:
+  $$\text{EDS} = N \cdot q_{x+t} \cdot \text{DSAR}_{t+1}.$$
+- **Actual Death Strain ($\text{ADS}$):** Realised total death strain from $\theta$ observed deaths during year $t+1$:
+  $$\text{ADS} = \theta \cdot \text{DSAR}_{t+1}.$$
+- **Mortality Profit ($\text{MP}$):**
+  $$\text{Mortality Profit} = \text{EDS} - \text{ADS} = (N q_{x+t} - \theta) \cdot \text{DSAR}_{t+1}.$$
+
+::: {.callout-note}
+## Theorem 7.1 (DSAR Sign & Formula Table — Memorise All Four Cases!)
+| Contract Type (Year $t+1$) | $\text{DSAR}_{t+1}$ | Sign of DSAR | Fewer Deaths ($\theta < Nq$) $\implies$ |
+| :--- | :--- | :---: | :--- |
+| **Assurance (EOY Death Benefit $S$)** | $S - {}_{t+1} V$ | **Positive ($> 0$)** | **Mortality Profit ($> 0$)!** |
+| **Assurance (Immediate Death Benefit $S$)** | $S(1 + i)^{1/2} - {}_{t+1} V$ *(or exact $\text{DSAR}$)* | **Positive ($> 0$)** | **Mortality Profit ($> 0$)!** |
+| **Annuity Payable in Advance** *(no payment on death at EOY)* | $\mathbf{0 - {}_{t+1} V = -{}_{t+1} V}$ | **Negative ($< 0$)!** | **Mortality LOSS ($< 0$ — Longevity Risk!)** |
+| **Annuity Payable in Arrear** *(EOY payment $B$ saved on death!)* | $\mathbf{-(B + {}_{t+1} V)}$ | **Negative ($< 0$)!** | **Mortality LOSS ($< 0$ — Longevity Risk!)** |
+| **Single-Premium vs. Regular-Premium** | **Same formula $S - {}_{t+1}V$!** | *(Only ${}_{t+1}V$ is larger for single premium!)* | Single-premium has **smaller** DSAR because ${}_{t+1}V$ is higher! |
+:::
+
+### Last-Survivor Mortality Profit (ASSA April 2026 Q8!)
+For a **last-survivor assurance** (pays $S$ only on the **second death**):
+- **If BOTH $(x)$ and $(y)$ were alive at start of year $t+1$:**
+  - If **only $(x)$ dies** during the year: no death benefit is paid, but the reserve **jumps** from ${}_{t+1}V_{\overline{xy}}$ to the single-life reserve ${}_{t+1}V_y$ $\implies \text{DSAR}_{(x)\text{ only}} = {}_{t+1}V_y - {}_{t+1}V_{\overline{xy}}$!
+  - If **only $(y)$ dies**: $\text{DSAR}_{(y)\text{ only}} = {}_{t+1}V_x - {}_{t+1}V_{\overline{xy}}$!
+  - If **BOTH die** in the same year (prob $q_x q_y$): benefit $S$ is paid and reserve released $\implies \text{DSAR}_{\text{both}} = S - {}_{t+1}V_{\overline{xy}}$!
+- **If ONLY ONE life (say $y$) was already alive at start of year $t+1$:** Reduces to ordinary single-life $\text{DSAR} = S - {}_{t+1}V_y$!
+
+---
+
+## 7.2 Worked Examples & DSAR Visualisation
+
+### Example 7.1 (Assurance vs. Annuity Mortality Profit — Opposite Signs!)
+1. **Whole-Life Assurance Portfolio ($N = 1\,000$ lives, $S = \text{R}500\,000$, ${}_5 V = \text{R}120\,000$, $q = 0.008$, $\theta = 6$ actual deaths):**
+   - $\text{DSAR} = 500\,000 - 120\,000 = \mathbf{R380\,000}$.
+   - $\text{EDS} = 1\,000(0.008)(380\,000) = \mathbf{R3\,040\,000}$ (expected deaths $= 8$).
+   - $\text{ADS} = 6(380\,000) = \mathbf{R2\,280\,000}$.
+   - $\text{Mortality Profit} = 3\,040\,000 - 2\,280\,000 = \mathbf{+R760\,000}$ *(profit because $2$ fewer deaths than expected!)*.
+2. **Life Annuity-Due Portfolio ($N = 500$ annuitants, ${}_5 V = \text{R}480\,000$, $q = 0.020$, $\theta = 12$ actual deaths):**
+   - $\text{DSAR} = 0 - 480\,000 = \mathbf{-R480\,000}$ (death *releases* the reserve without paying a benefit!).
+   - $\text{EDS} = 500(0.020)(-480\,000) = \mathbf{-R4\,800\,000}$ (expected deaths $= 10$).
+   - $\text{ADS} = 12(-480\,000) = \mathbf{-R5\,760\,000}$.
+   - $\text{Mortality Profit} = -4\,800\,000 - (-5\,760\,000) = \mathbf{+R960\,000}$ *(profit because $2$ MORE deaths than expected released extra reserves!)*.
+
+```{python}
+#| label: fig-dsar-mortality-profit
+#| fig-cap: "Left: Mortality Profit vs. actual deaths $\\theta$ showing the **natural hedge** between Assurances (downward slope, hurt by high mortality) and Annuities (upward slope, helped by high mortality!). Right: Evolution of $\\mathrm{DSAR}_t = S - {}_t V$ over a 20-year Endowment Assurance (shrinking smoothly from R100k down to R0 at maturity)."
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.2))
+
+# --- Panel 1: Natural Hedge (Assurance vs Annuity MP vs Actual Deaths) ---
+theta_ass = np.arange(0, 17)
+mp_ass = (8 - theta_ass) * 380.0 / 1000.0   # R millions
+mp_ann = (theta_ass - 8) * 480.0 / 1000.0   # centred at E[deaths]=8 for direct comparison
+ax1.plot(theta_ass, mp_ass, color=CRIMSON, lw=2.4, label="Assurance MP (DSAR $= +\\mathrm{R}380\\text{k}$)")
+ax1.plot(theta_ass, mp_ann, color=TEAL, lw=2.4, ls="--", label="Annuity MP (DSAR $= -\\mathrm{R}480\\text{k}$)")
+ax1.axhline(0, color="#555555", lw=1.0)
+ax1.axvline(8, color=NAVY, ls=":", lw=1.2, label="Expected Deaths $= 8$")
+ax1.set_title("Natural Mortality Hedge: Assurances vs. Annuities", fontweight="bold", color=NAVY)
+ax1.set_xlabel("Actual Observed Deaths $\\theta$")
+ax1.set_ylabel("Mortality Profit (R millions)")
+ax1.grid(alpha=0.25)
+ax1.legend(frameon=False, fontsize=8.4)
+
+# --- Panel 2: DSAR shrinking over 20-year Endowment ---
+n = 20; v = 1 / 1.05; S = 100_000.0
+ages = np.arange(40, 40 + n)
+q = 1 - np.exp(-0.00015 * (1.095 ** ages)); p = 1 - q
+A_end = np.ones(n + 1); a_due = np.zeros(n + 1)
+for t in range(n - 1, -1, -1):
+    A_end[t] = v * q[t] + v * p[t] * A_end[t + 1]
+    a_due[t] = 1.0 + v * p[t] * a_due[t + 1]
+P = S * A_end[0] / a_due[0]
+V = S * A_end - P * a_due
+dsar = S - V[1:]
+yrs = np.arange(1, n + 1)
+
+ax2.fill_between(yrs, 0, V[1:] / 1000, color=TEAL, alpha=0.28, label="Year-End Reserve ${}_t V$")
+ax2.fill_between(yrs, V[1:] / 1000, 100.0, color=CRIMSON, alpha=0.28, label="$\\mathrm{DSAR}_t = S - {}_t V$")
+ax2.plot(yrs, V[1:] / 1000, color=NAVY, lw=2.2)
+ax2.set_title("20-Year Endowment: Reserve vs. Shrinking DSAR", fontweight="bold", color=NAVY)
+ax2.set_xlabel("Policy Year $t$")
+ax2.set_ylabel("Amount per Policy (R'000)")
+ax2.set_xlim(1, 20); ax2.set_ylim(0, 105)
+ax2.grid(alpha=0.25)
+ax2.legend(frameon=False, fontsize=8.5, loc="center left")
+
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## 7.3 Python Verification Lab & ASSA Chief Examiner Traps
+
+```{python}
+dsar_ass = 500_000 - 120_000
+eds_ass, ads_ass = 1000 * 0.008 * dsar_ass, 6 * dsar_ass
+mp_ass = eds_ass - ads_ass
+
+dsar_ann = -480_000
+eds_ann, ads_ann = 500 * 0.020 * dsar_ann, 12 * dsar_ann
+mp_ann = eds_ann - ads_ann
+
+print(f"Assurance: DSAR=R{dsar_ass:,.0f}, EDS=R{eds_ass:,.0f}, ADS=R{ads_ass:,.0f}, MP=R{mp_ass:+,.0f}")
+print(f"Annuity  : DSAR=R{dsar_ann:,.0f}, EDS=R{eds_ann:,.0f}, ADS=R{ads_ann:,.0f}, MP=R{mp_ann:+,.0f}")
+```
+
+::: {.callout-warning}
+## High-Frequency ASSA A213a Traps (2025–2026 Examiners' Reports)
+1. **Using Start-of-Year ${}_t V$ Instead of End-of-Year ${}_{t+1} V$!** $\text{DSAR}_{t+1}$ ALWAYS uses the **END-of-year reserve ${}_{t+1} V$**, never ${}_t V$!
+2. **Annuity-in-Arrear Forgotten Payment $B$:** For an annuity payable in **arrear** (end of year), dying during year $t+1$ saves BOTH the EOY annuity payment $B$ AND the reserve ${}_{t+1} V$, so $\text{DSAR} = -(B + {}_{t+1} V)$! For an annuity payable in **advance**, the start-of-year payment was already paid regardless, so $\text{DSAR} = -{}_{t+1} V$!
+3. **ASSA April 2026 Q8 (Last-Survivor Dual-Status Portfolio):** Separate policies where **both lives started alive** from policies where **one life had already died** before the start of the year — they have completely different DSARs and transition probabilities!
+:::

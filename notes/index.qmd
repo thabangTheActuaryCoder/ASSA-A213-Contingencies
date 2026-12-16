@@ -1,0 +1,33 @@
+# Preface {.unnumbered}
+
+::: {.hero-banner}
+<img src="images/khalanga-crest.png" alt="Khalanga — The Actuary Coder Crest" width="155" style="display:block; margin: 0 auto 1rem auto;" />
+
+**ASSA Subject A213 — Contingencies**  
+*Intermediate Technical Study Notes, Python Verification & Excel CBA Lab*  
+**Thabang Bongani Junior Baloyi** · [`baloyibongani1@gmail.com`](mailto:baloyibongani1@gmail.com) · *Khalanga — The Actuary Coder*
+
+> *"All models are wrong, but some are useful."* — George E. P. Box · **MIT License**
+:::
+
+## Syllabus Scope & Exam Blueprint (2027 ASSA A213)
+
+This book is anchored 100% to the official **2027 Actuarial Society of South Africa (ASSA) Subject A213 Syllabus** [@assa2027a213], structured alongside the **2019 ActEd CM1 Combined Materials Pack (Part 2: Contingencies, Chapters 13–25)** [@acted2019cm1] and diagnosed directly against **2019–2026 ASSA A213a (Written) and A213b (Computer-Based Excel Assignment) Examiners' Reports** [@assa2026reports].
+
+- **Assessment Structure:**
+  - **Paper A213a (Written Exam):** 2 hours 15 minutes (100 marks)
+  - **Paper A213b (Computer-Based Excel Assignment / CBA):** 1 hour 45 minutes (50 marks)
+- **Skill Mix:** 20% Knowledge · 65% Application · 15% Higher Order
+
+| Part & Weighting | Chapter | 2027 Syllabus | CM1 CMP | Lecture Slides |
+| :--- | :--- | :---: | :---: | :---: |
+| **Part I: Single Decrement Models (20%)** | 1. Life Tables, Select Mortality, Fractional Ages & Contracts | 1.1 – 1.2.3 | Ch. 13 – 15 | [PDF](slides-pdf/L01_Life_Tables_Contracts.pdf) |
+| | 2. Assurances, Annuities, Moments, $p$-thly & Varying Benefits | 1.2.4 – 1.2.8 | Ch. 16 – 18 | [PDF](slides-pdf/L02_Assurances_Annuities_Moments.pdf) |
+| **Part II: Multiple Life & Decrement (20%)** | 3. Joint-Life, Last-Survivor, Contingent & Reversionary Functions | 2.1 | Ch. 20 | [PDF](slides-pdf/L03_Joint_Life_Last_Survivor.pdf) |
+| | 4. Multi-State Markov Models & Multiple Decrement Tables | 2.2 – 2.3 | Ch. 19, 22 | [PDF](slides-pdf/L04_Multiple_State_Decrement.pdf) |
+| **Part III: Pricing & Reserving (60%)** | 5. Gross Premiums, Expenses & Future Loss Random Variable | 3.1 | Ch. 21 (Pt 1) | [PDF](slides-pdf/L05_Gross_Premiums_Future_Loss.pdf) |
+| | 6. Prospective, Retrospective & Recursive Reserves + Alterations | 3.2 | Ch. 21 (Pt 2) | [PDF](slides-pdf/L06_Prospective_Retrospective_Reserves.pdf) |
+| | 7. Death Strain at Risk (DSAR) & Mortality Profit | 3.3 | Ch. 23 | [PDF](slides-pdf/L07_Mortality_Profit_DSAR.pdf) |
+| | 8. Cashflow Projections, Profit Testing & Product Pricing | 3.4 | Ch. 24 | [PDF](slides-pdf/L08_Profit_Testing_Pricing.pdf) |
+| | 9. Unit-Linked Contracts, Non-Unit Reserves & Zeroisation | 3.5 | Ch. 25 | [PDF](slides-pdf/L09_Unit_Linked_Zeroisation.pdf) |
+| **Part IV: Exam & Excel CBA Mastery** | 10. 2019–2026 Past-Paper Blueprint, A213b Excel Guide & 10 MCQ Drills | All (A213a + b) | Ch. 13 – 25 | [PDF](slides-pdf/L10_Past_Papers_CBA_Excel.pdf) |

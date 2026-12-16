@@ -1,0 +1,72 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - "slides-pdf/*.pdf"
+
+book:
+  title: "ASSA Subject A213: Contingencies"
+  subtitle: "Intermediate Technical Study Notes, Python Verification & Excel CBA Lab · Khalanga — The Actuary Coder"
+  author: "Thabang Bongani Junior Baloyi"
+  date: "2027"
+  page-navigation: true
+  search: true
+  repo-url: https://github.com/thabangTheActuaryCoder/ASSA-A213-Contingencies
+  repo-subdir: "notes"
+  repo-branch: main
+  repo-actions: [edit, source, issue]
+  sidebar:
+    logo: images/khalanga-crest.png
+    style: docked
+    search: true
+    collapse-level: 2
+    border: true
+  page-footer:
+    left: "Thabang Bongani Junior Baloyi · baloyibongani1@gmail.com"
+    right: "All models are wrong, but some are useful. · MIT License · 2027"
+  chapters:
+    - index.qmd
+    - part: "Part I: Single Decrement Models (20%)"
+      chapters:
+        - 01-life-tables-fractional-ages-contracts.qmd
+        - 02-assurances-annuities-moments.qmd
+    - part: "Part II: Multiple Life & Multiple Decrement Models (20%)"
+      chapters:
+        - 03-joint-life-last-survivor.qmd
+        - 04-multiple-state-multiple-decrement.qmd
+    - part: "Part III: Pricing, Reserving & Profit Testing (60%)"
+      chapters:
+        - 05-gross-premiums-future-loss.qmd
+        - 06-prospective-retrospective-reserves.qmd
+        - 07-mortality-profit-dsar.qmd
+        - 08-profit-testing-pricing.qmd
+        - 09-unit-linked-zeroisation.qmd
+    - part: "Part IV: Past-Paper & Excel CBA Mastery"
+      chapters:
+        - 10-past-papers-and-cba-excel.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+jupyter: python3
+
+execute:
+  freeze: auto
+  warning: false
+  message: false
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme/assa-light.scss]
+      dark: [darkly, theme/assa-dark.scss]
+    css: theme/styles.css
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    html-math-method: mathjax
+    smooth-scroll: true
+    link-external-newwindow: true

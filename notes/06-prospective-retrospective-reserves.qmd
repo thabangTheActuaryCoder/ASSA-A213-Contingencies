@@ -1,0 +1,153 @@
+# Prospective, Retrospective & Recursive Reserves + Alterations {#sec-reserves}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** 3.2 (Part III: 60%) · **CM1 CMP:** Ch. 21 (Part 2) · **Slides:** [L06 PDF](slides-pdf/L06_Prospective_Retrospective_Reserves.pdf)
+:::
+
+Policy reserves are the financial core of life insurance solvency and the **most heavily penalised topic** on recent written sittings: **ASSA April 2026 Q9** (*"The retrospective reserve was often confused with the prospective reserve, and few candidates could set up the recursive relationship"*) and **ASSA October 2026 Q2** (*"The weakest question on the paper... most candidates stalled after rolling the recursion"*) [@assa2027a213; @acted2019cm1; @assa2026reports].
+
+---
+
+## 6.1 Prospective vs. Retrospective Reserves & Conditions for Equality
+
+For a policy still in force at duration $t$ (age $x + t$):
+- **Prospective Gross Premium Reserve (${}_t V^{\text{prosp}}$ — Looking Forward!):**
+  $${}_t V^{\text{prosp}} = \mathbb{E}[L_t] = \text{EPV}_{x+t}(\text{Future Benefits}) + \text{EPV}_{x+t}(\text{Future Expenses}) - \text{EPV}_{x+t}(\text{Future Gross Premiums}).$$
+- **Retrospective Gross Premium Reserve (${}_t V^{\text{retro}}$ — Looking Backward!):**
+  $${}_t V^{\text{retro}} = \frac{\text{EPV}_x(\text{Past Gross Premiums}) - \text{EPV}_x(\text{Past Benefits}) - \text{EPV}_x(\text{Past Expenses})}{v^t\,{}_t p_x}.$$
+  *(Notice dividing by ${}_t E_x = v^t\,{}_t p_x$ accumulates past cashflows to time $t$ **with interest AND benefit of survivorship**!)*
+- **Net Premium Reserve (${}_t V^{\text{net}}$):** Ignores all expenses and uses the **net premium** $P$ (computed on the *valuation* basis!):
+  $${}_t V_x = S A_{x+t} - P_x \ddot{a}_{x+t} = S\left(1 - \frac{\ddot{a}_{x+t}}{\ddot{a}_x}\right) \qquad (\text{whole life}).$$
+
+::: {.callout-note}
+## Theorem 6.1 (Three Mandatory Conditions for ${}_t V^{\text{prosp}} = {}_t V^{\text{retro}}$ — Classic Bookwork!)
+The prospective and retrospective reserves are **strictly equal** if and only if **ALL THREE** hold:
+1. The **valuation basis** (interest, mortality, expenses) used in the retrospective accumulation equals the valuation basis used in the prospective reserve;
+2. The **exact same basis** was used to calculate the original premium ($P$ or $G$);
+3. The original premium was calculated using the **Equivalence Principle** ($\mathbb{E}[L_0] = 0$, i.e. ${}_0 V = 0$!).
+*(If the basis changes after outset or a profit loading was added to $G$, ${}_t V^{\text{prosp}} \ne {}_t V^{\text{retro}}$ — and **prospective** is always the true liability!)*
+:::
+
+---
+
+## 6.2 The Recursive Reserve Equation & Thiele's Differential Equation
+
+### Discrete Annual Recursive Relation (ASSA Apr 2026 Q9 & Oct 2026 Q2!)
+Consider a policy in force at start of year $t+1$ (time $t$) holding reserve ${}_t V$, receiving gross premium $G$ and paying renewal expense $e$ at time $t$, earning interest $i$, and facing death probability $q_{x+t}$ (paying $S + E_d$ at time $t+1$) vs. survival $p_{x+t}$ (needing reserve ${}_{t+1} V$ at time $t+1$):
+$$\bigl({}_t V + G - e\bigr)(1 + i) = q_{x+t}(S + E_d) + p_{x+t}\,{}_{t+1} V.$$
+Rearranging isolates the **Death Strain at Risk** ($S + E_d - {}_{t+1}V$) cleanly:
+$$\bigl({}_t V + G - e\bigr)(1 + i) = {}_{t+1} V + q_{x+t}\bigl(S + E_d - {}_{t+1} V\bigr).$$
+- **Continuous Version (Thiele's Differential Equation):**
+  $$\frac{d}{dt}\,{}_t V = \delta\,{}_t V + (G - e) - \mu_{x+t}(S + E_d - {}_t V).$$
+
+### Policy Alterations & Paid-Up Values (ASSA April 2026 Q5!)
+When a policyholder requests an alteration at duration $t$ (e.g. making the policy **paid-up**, changing term, or reducing sum assured):
+$$\text{Earned Asset Share / Reserve Before Alteration } ({}_t V_{\text{old}}) - \text{Alteration Expense} = \text{Prospective Reserve After Alteration } ({}_t V_{\text{new}}).$$
+- **Paid-Up Sum Assured $S_{\text{PU}}$** (future premiums $= 0$, renewal expenses $e_{\text{PU}}$): solve ${}_t V_{\text{old}} - E_{\text{alt}} = S_{\text{PU}} A_{x+t:\overline{n-t}|} + e_{\text{PU}}\ddot{a}_{x+t:\overline{n-t}|}$.
+- **Key Actuarial Checks on Alterations:** Avoid **selective lapsing/anti-selection** (require fresh medical underwriting if death cover *increases*!), ensure consistency with surrender values, and recover unamortised initial expenses!
+
+---
+
+## 6.3 Worked Examples & Reserve Progression Visualisation
+
+### Example 6.1 (Prospective Net Reserve & Recursive Reserve Step)
+1. **10-Year Endowment Assurance ($S = \text{R}100\,000, i = 5\%$):** Given $A_{x:\overline{10}|} = 0.62$ and $A_{x+5:\overline{5}|} = 0.79$ ($d = 0.05/1.05$):
+   - $\ddot{a}_{x:\overline{10}|} = \frac{1 - 0.62}{d} = 7.9800$, $\ddot{a}_{x+5:\overline{5}|} = \frac{1 - 0.79}{d} = 4.4100$.
+   - Net annual premium: $P = \frac{100\,000(0.62)}{7.9800} = \mathbf{R7\,769.42}$.
+   - Prospective net reserve at $t = 5$:
+     $${}_5 V = 100\,000(0.79) - 7\,769.42(4.4100) = 79\,000 - 34\,263.16 = \mathbf{R44\,736.84}.$$
+2. **Recursive Reserve Roll-Forward:** Suppose ${}_4 V = \text{R}38\,000$, $G = \text{R}8\,500$, $e = \text{R}200$, $i = 5\%$, $q_{x+4} = 0.006$, $S = \text{R}100\,000$:
+   $$(38\,000 + 8\,500 - 200)(1.05) = 0.006(100\,000) + 0.994\,{}_5 V \implies 48\,615 - 600 = 0.994\,{}_5 V \implies {}_5 V = \mathbf{R48\,304.83}.$$
+
+```{python}
+#| label: fig-reserve-profiles
+#| fig-cap: "Left: Policy reserve trajectories ${}_t V$ across contract types ($S=\\mathrm{R}100,000, n=20$ yrs, $i=5\\%$) — Endowment climbs steadily to R100k, Term assurance rises then falls back to R0, and Gross Premium Reserve starts NEGATIVE at $t=0^+$ due to initial expenses! Right: Year-by-year recursive balance diagram showing fund inflows vs. death-cost & reserve outflows."
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+# Build simple Gompertz mortality from age 40 to 60 for 20-year contracts
+n = 20; i = 0.05; v = 1 / 1.05; S = 100_000.0
+ages = np.arange(40, 40 + n)
+q = 1 - np.exp(-0.00015 * (1.095 ** ages))
+p = 1 - q
+
+# Compute A^1, E, A_end, a_due backwards for t = 0..n
+A_term = np.zeros(n + 1); E_pure = np.ones(n + 1); a_due = np.zeros(n + 1)
+for t in range(n - 1, -1, -1):
+    A_term[t] = v * q[t] + v * p[t] * A_term[t + 1]
+    E_pure[t] = v * p[t] * E_pure[t + 1]
+    a_due[t]  = 1.0 + v * p[t] * a_due[t + 1]
+A_end = A_term + E_pure
+
+P_end  = S * A_end[0] / a_due[0]
+P_term = S * A_term[0] / a_due[0]
+V_end  = S * A_end - P_end * a_due
+V_term = S * A_term - P_term * a_due
+# Gross endowment reserve with initial expense I = 2500, renewal e = 100 from yr 2
+G_end = (S * A_end[0] + 2500 + 100 * (a_due[0] - 1)) / a_due[0]
+V_gross = S * A_end + 100 * a_due - G_end * a_due
+V_gross[0] = -2500.0  # right after initial expense paid at t=0+ (before 1st prem) -> actually 0 at 0-, negative right after I!
+V_gross_0plus = S * A_end[0] + 100 * (a_due[0] - 1) - G_end * (a_due[0] - 1) # after t=0 cashflows (G-I) -> shows negative Zillmer-like effect!
+V_gross_plot = V_gross.copy(); V_gross_plot[0] = -2500.0
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.2))
+ts = np.arange(0, n + 1)
+ax1.plot(ts, V_end / 1000, color=NAVY, lw=2.4, label="Endowment Net Reserve ${}_t V$")
+ax1.plot(ts, V_gross_plot / 1000, color=CRIMSON, lw=2.1, ls="--", label="Endowment Gross Reserve (starts $<0$!)")
+ax1.plot(ts, V_term / 1000, color=TEAL, lw=2.3, label="Term Assurance Reserve (hump to R0)")
+ax1.axhline(0, color="#666666", lw=0.9)
+ax1.set_title("Reserve Trajectories Across Policy Life ($n=20$)", fontweight="bold", color=NAVY)
+ax1.set_xlabel("Policy Duration $t$ (years)")
+ax1.set_ylabel("Policy Reserve (R'000)")
+ax1.grid(alpha=0.25)
+ax1.legend(frameon=False, fontsize=8.3)
+
+# --- Panel 2: Recursive Step Waterfall (Example 6.1) ---
+labels = ["Start\n${}_4 V$", "$+G-e$\nNet In", "$+5\\%$\nInterest", "$-q S$\nDeath Cost", "End\n${}_5 V$"]
+vals = [38.0, 8.3, 2.315, -0.6, 48.305]
+bottoms = [0, 38.0, 46.3, 48.015, 0]
+heights = [38.0, 8.3, 2.315, 0.6, 48.305]
+cols = [NAVY, TEAL, GOLD, CRIMSON, NAVY]
+ax2.bar(labels, heights, bottom=bottoms, color=cols, alpha=0.86, edgecolor=NAVY, width=0.56)
+for idx, (b, h, v_lbl) in enumerate(zip(bottoms, heights, ["38.0k", "+8.3k", "+2.3k", "-0.6k", "48.3k"])):
+    ax2.text(idx, b + h + 1.2, v_lbl, ha="center", fontsize=8.5, fontweight="bold", color=NAVY)
+ax2.set_title("Recursive Reserve Roll-Forward (${}_4 V \\to {}_5 V$)", fontweight="bold", color=NAVY)
+ax2.set_ylabel("Fund Value per Survivor (R'000)")
+ax2.set_ylim(0, 56)
+ax2.grid(axis="y", alpha=0.25)
+
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## 6.4 Python Verification Lab & ASSA Chief Examiner Traps
+
+```{python}
+S, Ax10, Ax5_5, i = 100_000.0, 0.62, 0.79, 0.05
+d = i / (1 + i)
+ad10, ad5 = (1 - Ax10) / d, (1 - Ax5_5) / d
+P10 = S * Ax10 / ad10
+V5_prosp = S * Ax5_5 - P10 * ad5
+
+# Recursive reserve step
+V4, G_r, e_r, q_r = 38_000.0, 8_500.0, 200.0, 0.006
+V5_rec = ((V4 + G_r - e_r) * (1 + i) - q_r * S) / (1 - q_r)
+
+print(f"P10      = R{P10:,.2f}")
+print(f"5V prosp = R{V5_prosp:,.2f}")
+print(f"5V rec   = R{V5_rec:,.2f}")
+```
+
+::: {.callout-warning}
+## High-Frequency ASSA A213a Traps (2025–2026 Examiners' Reports)
+1. **ASSA April 2026 Q9 (Prospective vs. Retrospective Confusion):** Prospective uses **remaining** future cashflows discounted to $t$; Retrospective uses **past** cashflows accumulated to $t$ divided by ${}_t E_x = v^t\,{}_t p_x$! Never confuse the two!
+2. **ASSA October 2026 Q2 (Dividing by $p_{x+t}$ in Recursion!):** In $({}_t V + G - e)(1+i) = q_{x+t} S + p_{x+t}\,{}_{t+1}V$, forgetting to divide by $p_{x+t} = 1 - q_{x+t}$ leaves out the **benefit of survivorship** and gives the wrong ${}_{t+1}V$!
+3. **Negative Gross Premium Reserves at Early Durations:** Because initial expenses $I$ are incurred immediately at $t = 0$ while gross premiums recover them slowly over the policy term, ${}_t V^{\text{gross}}$ is frequently **negative** in year 1 — which is economically valid (though regulators often floor statutory reserves at $0$ to prevent taking credit for future profits from lapsing policies!).
+:::

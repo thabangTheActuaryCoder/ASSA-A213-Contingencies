@@ -1,0 +1,122 @@
+# Cashflow Projections, Profit Testing & Product Pricing {#sec-profit-testing}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** 3.4 (Part III: 60%) · **CM1 CMP:** Ch. 24 · **Slides:** [L08 PDF](slides-pdf/L08_Profit_Testing_Pricing.pdf)
+:::
+
+Cashflow projection and **profit testing** bridge traditional formula-based actuarial mathematics to modern spreadsheet modelling — and form the **heart of ASSA A213b (Computer-Based Excel Assignment)** every single sitting [@assa2027a213; @acted2019cm1; @assa2026reports].
+
+---
+
+## 8.1 Profit Testing Cashflow Architecture (Conventional & Multi-Decrement)
+
+For each policy year $t = 1, 2, \dots, n$, assuming the policy is **in force at the start of year $t$**:
+1. **Start-of-Year Cashflows:** Premium $P_t$ minus Initial/Renewal Expense $E_t$ (and plus start-of-year reserve ${}_{t-1} V$ if reserves are held!).
+2. **Investment Income Earned During Year $t$:** $I_t = i_t \cdot ({}_{t-1} V + P_t - E_t)$ at the earned investment rate $i_t$.
+3. **Expected End-of-Year Outflows (per policy in force at start of year $t$):**
+   - Expected Death Cost: $(aq)_{x+t-1}^d \cdot S_t$;
+   - Expected Surrender Cost: $(aq)_{x+t-1}^w \cdot \text{SV}_t$;
+   - Expected End-of-Year Reserve Needed for Survivors: $(ap)_{x+t-1} \cdot {}_t V$ *(and maturity benefit $M$ at $t = n$!)*.
+4. **Profit Vector ($\text{PRO}_t$ — per policy in force at START of year $t$):**
+   $$\text{PRO}_t = \bigl({}_{t-1} V + P_t - E_t\bigr)(1 + i_t) - (aq)_{x+t-1}^d S_t - (aq)_{x+t-1}^w \text{SV}_t - (ap)_{x+t-1}\,{}_t V.$$
+
+::: {.callout-note}
+## Theorem 8.1 (Profit Vector $\to$ Profit Signature $\to$ NPV $\to$ Profit Margin)
+1. **In-Force Survival Probability to Start of Year $t$:** ${}_{t-1}(ap)_x = \prod_{k=0}^{t-2} (ap)_{x+k}$ (with ${}_0(ap)_x = 1$ for year $t=1$!).
+2. **Profit Signature ($\text{PS}_t$ — per policy ISSUED at $t = 0$!):**
+   $$\text{PS}_t = {}_{t-1}(ap)_x \cdot \text{PRO}_t.$$
+3. **Net Present Value ($\text{NPV}$) at Risk Discount Rate (RDR) $r$:**
+   $$\text{NPV} = \sum_{t=1}^n \text{PS}_t (1 + r)^{-t}.$$
+4. **Profit Margin (Dimensionless Profitability Metric):**
+   $$\text{Profit Margin} = \frac{\text{NPV}}{\text{EPV(Premiums at RDR } r\text{)}}, \qquad \text{EPV(Premiums)} = \sum_{t=1}^n P_t\,{}_{t-1}(ap)_x (1 + r)^{-(t-1)}.$$
+5. **Pricing via Profit Test (Syllabus 3.4.2):** Choose premium $P$ (analytically by linearity or via **Excel Goal Seek** on A213b!) so that $\text{NPV}$ or $\text{Profit Margin}$ hits the insurer's target (e.g. $5\%$ profit margin at $\text{RDR} = 10\%$).
+:::
+
+---
+
+## 8.2 Worked Example: 3-Year Profit Test & Sensitivity Plot
+
+### Example 8.1 (Profit Vector $\to$ Signature $\to$ NPV & Margin)
+A 3-year policy charges an annual premium of $\text{R}1\,000$ in advance, with annual mortality rates $q = (0.005, 0.006, 0.007)$, Risk Discount Rate $r = 10\%$, and pre-computed Profit Vector $\text{PRO} = (-180,\; +140,\; +165)$:
+
+| Year $t$ | Start-of-Year In-Force ${}_{t-1}p_x$ | Profit Vector $\text{PRO}_t$ | Profit Signature $\text{PS}_t$ | Discount Factor $(1.10)^{-t}$ | PV of Profit | PV of Premium ($(1.10)^{-(t-1)}$) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $1$ | $1.00000$ | $-180.00$ | $-180.00$ | $0.90909$ | $-163.64$ | $1\,000.00$ |
+| $2$ | $0.99500$ | $+140.00$ | $+139.30$ | $0.82645$ | $+115.12$ | $904.55$ |
+| $3$ | $0.98903$ | $+165.00$ | $+163.19$ | $0.75131$ | $+122.61$ | $817.38$ |
+| **Total** | — | — | — | — | **$\text{NPV} = \text{R}74.09$** | **$\text{EPV(Prem)} = \text{R}2\,721.93$** |
+
+$$\text{Profit Margin} = \frac{74.09}{2\,721.93} = \mathbf{2.72\%}.$$
+
+```{python}
+#| label: fig-profit-test-sensitivity
+#| fig-cap: "Left: Profit Signature $\\mathrm{PS}_t$ showing classic Year-1 New Business Strain ($-\\mathrm{R}180$) recovered by positive Year-2 and Year-3 emergences. Right: NPV and Profit Margin sensitivity as Risk Discount Rate $r$ increases from $4\\%$ to $25\\%$ (higher RDR penalises later positive profits more heavily than Year-1 strain!)."
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+pro = np.array([-180.0, 140.0, 165.0])
+qs  = np.array([0.005, 0.006, 0.007])
+inf = np.array([1.0, 1 - qs[0], (1 - qs[0]) * (1 - qs[1])])
+ps  = pro * inf
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.2))
+
+cols = [CRIMSON if x < 0 else TEAL for x in ps]
+ax1.bar(["Year 1", "Year 2", "Year 3"], ps, color=cols, alpha=0.85, edgecolor=NAVY, width=0.52)
+ax1.axhline(0, color=NAVY, lw=1.1)
+for idx, val in enumerate(ps):
+    ax1.text(idx, val + (10 if val >= 0 else -18), f"R{val:+.2f}", ha="center", fontweight="bold", color=NAVY, fontsize=9)
+ax1.set_title("Profit Signature $\\mathrm{PS}_t$ (New Business Strain $\\to$ Release)", fontweight="bold", color=NAVY)
+ax1.set_ylabel("Expected Cashflow per Issued Policy (R)")
+ax1.set_ylim(-220, 200)
+ax1.grid(axis="y", alpha=0.25)
+
+rdrs = np.linspace(0.04, 0.25, 100)
+npvs = [np.sum(ps * (1 + r)**(-np.array([1, 2, 3]))) for r in rdrs]
+ax2.plot(rdrs * 100, npvs, color=NAVY, lw=2.4, label="NPV vs. RDR $r$")
+ax2.axhline(0, color=CRIMSON, ls="--", lw=1.2, label="Breakeven NPV $= 0$ (IRR)")
+ax2.scatter([10.0], [74.09], color=CRIMSON, s=60, zorder=5, label="Base RDR $= 10\\%$ (R74.09)")
+ax2.set_title("NPV Sensitivity to Risk Discount Rate $r$", fontweight="bold", color=NAVY)
+ax2.set_xlabel("Risk Discount Rate $r$ (%)")
+ax2.set_ylabel("Net Present Value (R)")
+ax2.grid(alpha=0.25)
+ax2.legend(frameon=False, fontsize=8.5)
+
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## 8.3 Python Verification Lab & A213b Excel CBA Blueprint
+
+```{python}
+import numpy as np
+
+pro = np.array([-180.0, 140.0, 165.0])
+qs  = np.array([0.005, 0.006, 0.007])
+inforce = np.array([1.0, 1 - qs[0], (1 - qs[0]) * (1 - qs[1])])
+ps  = pro * inforce
+rdr = 0.10
+npv = np.sum(ps * (1 + rdr)**(-np.array([1, 2, 3])))
+epv_prem = np.sum(1000.0 * inforce * (1 + rdr)**(-np.array([0, 1, 2])))
+margin = npv / epv_prem
+
+print("In-force  :", np.round(inforce, 5))
+print("Signature :", np.round(ps, 2))
+print(f"NPV       = R{npv:.2f}")
+print(f"EPV(Prem) = R{epv_prem:.2f}")
+print(f"Margin    = {margin:.2%}")
+```
+
+::: {.callout-warning}
+## High-Frequency ASSA A213a & A213b CBA Traps
+1. **Discounting Premiums at $t - 1$ vs. Profits at $t$!** Annual premiums are paid at the **START** of year $t$ (time $t - 1$: discount by $(1+r)^{-(t-1)}$!), whereas Year-$t$ profit vector $\text{PRO}_t$ emerges at the **END** of year $t$ (discount by $(1+r)^{-t}$!). Off-by-one discounting in Excel is the #1 CBA mistake!
+2. **Multiplying $\text{PRO}_t$ by ${}_t p_x$ Instead of ${}_{t-1} p_x$!** Because $\text{PRO}_t$ is ALREADY conditional on being in force at the **START** of year $t$, you multiply by **${}_{t-1}(ap)_x$** (survival to the *start* of year $t$, which is $1.0$ in Year 1!), NOT ${}_t(ap)_x$!
+3. **Why Increasing Reserves Reduces NPV:** Holding larger reserves shifts profit out of early years into later years; whenever the reserve investment rate $i$ is **lower** than the shareholder Risk Discount Rate $r$ ($i < r$), delaying profit **reduces NPV**!
+:::
