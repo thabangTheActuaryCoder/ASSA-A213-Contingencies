@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 2.2 – 2.3 (Part II: 20%) · **CM1 CMP:** Ch. 19 & 22 · **Slides:** [L04 PDF](slides-pdf/L04_Multiple_State_Decrement.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"In the middle of difficulty lies opportunity."
+
+[— Albert Einstein]{.epigraph-author}
+:::
+
 Health insurance (income protection, critical illness, long-term care) and policies subject to competing exits (death, surrender/lapse, ill-health retirement) are valued using **multi-state Markov models** and **multiple decrement tables**. **ASSA April 2026 Q2**, **October 2026 Q7**, and **April 2026 CBA Q1** (3-state Accelerated Death Benefit pricing) all tested this exact machinery [@assa2027a213; @acted2019cm1; @assa2026reports].
 
 ::: {.callout-tip}

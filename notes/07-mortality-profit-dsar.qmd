@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 3.3 (Part III: 60%) · **CM1 CMP:** Ch. 23 · **Slides:** [L07 PDF](slides-pdf/L07_Mortality_Profit_DSAR.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"What gets measured gets managed."
+
+[— Peter Drucker]{.epigraph-author}
+:::
+
 Mortality profit analysis decomposes whether actual death experience in a policy year was **financially favourable or unfavourable** relative to the insurer's reserving basis. **ASSA April 2026 Q8** and **October 2026 Q6** tested **two-life / last-survivor death strain and mortality profit**, explicitly noting them as two of the toughest discriminators on the 2026 papers [@assa2027a213; @acted2019cm1; @assa2026reports].
 
 ::: {.callout-tip}

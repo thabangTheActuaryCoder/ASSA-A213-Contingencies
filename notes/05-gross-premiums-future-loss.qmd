@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 3.1 (Part III: 60%) · **CM1 CMP:** Ch. 21 (Part 1) · **Slides:** [L05 PDF](slides-pdf/L05_Gross_Premiums_Future_Loss.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Luck is what happens when preparation meets opportunity."
+
+[— Seneca]{.epigraph-author}
+:::
+
 Part III (**Pricing and Reserving**) accounts for a massive **60%** of ASSA Subject A213! It begins with the **Gross Future Loss Random Variable $L_0$**, the **Equivalence Principle**, realistic expense loadings (initial, renewal, and claim expenses), and **variance/percentile pricing** [@assa2027a213; @acted2019cm1; @assa2026reports].
 
 ::: {.callout-tip}

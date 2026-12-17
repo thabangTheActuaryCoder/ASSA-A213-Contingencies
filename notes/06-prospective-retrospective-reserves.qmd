@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 3.2 (Part III: 60%) · **CM1 CMP:** Ch. 21 (Part 2) · **Slides:** [L06 PDF](slides-pdf/L06_Prospective_Retrospective_Reserves.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"By failing to prepare, you are preparing to fail."
+
+[— Benjamin Franklin]{.epigraph-author}
+:::
+
 Policy reserves are the financial core of life insurance solvency and the **most heavily penalised topic** on recent written sittings: **ASSA April 2026 Q9** (*"The retrospective reserve was often confused with the prospective reserve, and few candidates could set up the recursive relationship"*) and **ASSA October 2026 Q2** (*"The weakest question on the paper... most candidates stalled after rolling the recursion"*) [@assa2027a213; @acted2019cm1; @assa2026reports].
 
 ::: {.callout-tip}

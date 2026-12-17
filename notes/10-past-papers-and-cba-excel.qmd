@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** All Sections (1.1 – 3.5) · **CM1 CMP:** Ch. 13 – 25 · **Slides:** [L10 PDF](slides-pdf/L10_Past_Papers_CBA_Excel.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"The secret of getting ahead is getting started."
+
+[— Mark Twain]{.epigraph-author}
+:::
+
 This capstone chapter maps every chapter of your **2019 ActEd CM1 CMP (Part 2: Contingencies)** directly to the **2027 ASSA A213 Syllabus**, distils the **2019–2026 ASSA A213a (Written) and A213b (Excel CBA) Examiners' Reports**, provides a battle-tested **A213b Excel CBA Formula & Sheet-Design Playbook**, and closes with **10 interactive Python-verified MCQ drills** [@assa2027a213; @acted2019cm1; @assa2026reports].
 
 ---

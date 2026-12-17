@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 3.4 (Part III: 60%) · **CM1 CMP:** Ch. 24 · **Slides:** [L08 PDF](slides-pdf/L08_Profit_Testing_Pricing.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Quality is never an accident; it is always the result of intelligent effort."
+
+[— John Ruskin]{.epigraph-author}
+:::
+
 Cashflow projection and **profit testing** bridge traditional formula-based actuarial mathematics to modern spreadsheet modelling — and form the **heart of ASSA A213b (Computer-Based Excel Assignment)** every single sitting [@assa2027a213; @acted2019cm1; @assa2026reports].
 
 ::: {.callout-tip}

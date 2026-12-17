@@ -1,5 +1,11 @@
 # Preface {.unnumbered}
 
+::: {.chapter-epigraph}
+"Life is not measured by the number of breaths we take, but by the moments that take our breath away."
+
+[— Maya Angelou (attributed)]{.epigraph-author}
+:::
+
 ::: {.hero-banner}
 <img src="images/khalanga-crest.png" alt="Khalanga — The Actuary Coder Crest" width="155" style="display:block; margin: 0 auto 1rem auto;" />
 

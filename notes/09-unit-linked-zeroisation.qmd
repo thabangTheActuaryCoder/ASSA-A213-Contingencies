@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 3.5 (Part III: 60%) · **CM1 CMP:** Ch. 25 · **Slides:** [L09 PDF](slides-pdf/L09_Unit_Linked_Zeroisation.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Beware of little expenses; a small leak will sink a great ship."
+
+[— Benjamin Franklin]{.epigraph-author}
+:::
+
 Unit-linked profit testing and **zeroisation** of future negative non-unit cashflows appear on **almost every ASSA A213 sitting** — including **October 2026 Q4** (*unit fund vs. non-unit income from unallocated premiums & bid–offer spreads*), **October 2026 CBA Q1** (*15-year unit-linked endowment funding a retirement annuity at age 65 with advice fees*), and **October 2025 Q8** (*"Many students failed to approach the zeroisation aspect correctly"*) [@assa2027a213; @acted2019cm1; @assa2026reports].
 
 ::: {.callout-tip}

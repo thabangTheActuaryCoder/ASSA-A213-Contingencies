@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 1.1 – 1.2.3 (Part I: 20%) · **CM1 CMP:** Ch. 13 – 15 · **Slides:** [L01 PDF](slides-pdf/L01_Life_Tables_Contracts.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"It is not that we have a short time to live, but that we waste a lot of it."
+
+[— Seneca]{.epigraph-author}
+:::
+
 Single-decrement contingencies form **20%** of ASSA Subject A213 and provide the notation, life-table machinery, and contract definitions used across the entire exam. Recent **ASSA A213a Examiners' Reports (April 2026 Q3, October 2026 Q1, October 2025 Q1)** repeatedly highlight **fractional-age assumptions (UDD vs. Constant Force)** and **select-table duration indexing** as top differentiators [@assa2027a213; @acted2019cm1; @assa2026reports].
 
 ::: {.callout-tip}

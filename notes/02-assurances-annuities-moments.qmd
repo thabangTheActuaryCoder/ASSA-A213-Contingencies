@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 1.2.4 – 1.2.8 (Part I: 20%) · **CM1 CMP:** Ch. 16 – 18 · **Slides:** [L02 PDF](slides-pdf/L02_Assurances_Annuities_Moments.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"An ounce of prevention is worth a pound of cure."
+
+[— Benjamin Franklin]{.epigraph-author}
+:::
+
 Every pricing and reserving calculation in Part III rests on rapid, error-free valuation of **life assurances, life annuities, their second moments (variances), $p$-thly payment adjustments, and increasing/decreasing benefits**. **ASSA October 2026 Q5** explicitly noted that candidates lost heavy marks on **$K_x$ boundary conditions** and forgetting to subtract the square of the first moment when computing variance [@assa2027a213; @acted2019cm1; @assa2026reports].
 
 ::: {.callout-tip}

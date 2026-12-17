@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 2.1 (Part II: 20%) · **CM1 CMP:** Ch. 20 · **Slides:** [L03 PDF](slides-pdf/L03_Joint_Life_Last_Survivor.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"If you want to go fast, go alone. If you want to go far, go together."
+
+[— African Proverb]{.epigraph-author}
+:::
+
 Multiple-life contracts (joint mortgages, spouse/widow reversionary pensions, and last-survivor estate-duty policies) are tested on **almost every ASSA A213a sitting** — including **April 2026 Q7 (reversionary widow's annuity)**, **April 2026 Q8 (last-survivor logic & death strain)**, and **October 2026 Q3 (constant-force contingent first-death assurance)** [@assa2027a213; @acted2019cm1; @assa2026reports].
 
 ::: {.callout-tip}
