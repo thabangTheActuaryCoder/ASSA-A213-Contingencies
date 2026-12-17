@@ -156,7 +156,28 @@ plt.show()
 
 ---
 
-## 2.4 Python Verification Lab & ASSA Chief Examiner Traps
+## 2.4 Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' 1. Continuous Constant-Force Moments (mu = B1 = 0.02, delta = B2 = 0.05)
+Abar:                     =B1 / (B1 + B2)                 -->  0.285714
+2Abar (at 2*delta):       =B1 / (B1 + 2 * B2)             -->  0.166667
+SD(v^T):                  =SQRT(B4 - B3^2)                -->  0.291606
+abar:                     =1 / (B1 + B2)                  -->  14.2857
+SD(abar_T):               =B5 / B2                        -->  5.8321
+
+' 2. 3-Year Discrete Term Assurance (i = 5% in $E$1; k = 0,1,2 in A2:A4; kpx in B2:B4; q in C2:C4)
+A^1_{x:3} (Term):         =SUMPRODUCT(B2:B4, C2:C4, (1+$E$1)^-(A2:A4+1))      -->  0.033282
+2A^1_{x:3} (2nd moment):  =SUMPRODUCT(B2:B4, C2:C4, (1+$E$1)^-(2*(A2:A4+1)))  -->  0.030187
+SD(Z):                    =SQRT(G3 - G2^2)                                     -->  0.170527
+a_dot_{x:3}:              =SUMPRODUCT(B2:B4, (1+$E$1)^-A2:A4)                  -->  2.838422
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -182,6 +203,8 @@ print(f"Cont (mu=0.02, d=0.05): Abar={Abar:.6f}, 2Abar={Abar2:.6f}, SD(v^T)={sd_
 print(f"                        abar={abar:.4f}, SD(abar_T)={sd_a:.4f}")
 print(f"3yr Term (i=5%)       : A1={A_term:.6f}, 2A1={A2_term:.6f}, SD={np.sqrt(A2_term - A_term**2):.6f}, a_due3={a_due3:.6f}")
 ```
+
+:::
 
 ::: {.callout-warning}
 ## High-Frequency ASSA A213a Traps (2025–2026 Examiners' Reports)

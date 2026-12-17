@@ -154,7 +154,25 @@ plt.show()
 
 ---
 
-## 6.4 Python Verification Lab & ASSA Chief Examiner Traps
+## 6.4 Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' 1. Prospective Reserve (S=100000, A10=0.62, A5=0.79, i=0.05, d=0.05/1.05)
+a_dot_10 (B5):            =(1 - 0.62) / (0.05 / 1.05)     -->  7.9800
+a_dot_5  (B6):            =(1 - 0.79) / (0.05 / 1.05)     -->  4.4100
+P10      (B7):            =100000 * 0.62 / B5             -->  R 7,769.42
+5V Prospective:           =100000 * 0.79 - B7 * B6        -->  R 44,736.84
+
+' 2. Recursive Reserve Step (4V=38000, G=8500, e=200, i=0.05, q=0.006, S=100000)
+5V Recursive:             =((38000 + 8500 - 200) * 1.05 - 0.006 * 100000) / (1 - 0.006)
+                          -->  R 48,304.83   (NEVER forget to divide by p = 1 - q!)
+```
+
+#### Python Verification
 
 ```{python}
 S, Ax10, Ax5_5, i = 100_000.0, 0.62, 0.79, 0.05
@@ -171,6 +189,8 @@ print(f"P10      = R{P10:,.2f}")
 print(f"5V prosp = R{V5_prosp:,.2f}")
 print(f"5V rec   = R{V5_rec:,.2f}")
 ```
+
+:::
 
 ::: {.callout-warning}
 ## High-Frequency ASSA A213a Traps (2025–2026 Examiners' Reports)

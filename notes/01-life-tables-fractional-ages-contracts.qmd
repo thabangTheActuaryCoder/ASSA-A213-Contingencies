@@ -137,7 +137,23 @@ plt.show()
 
 ---
 
-## 1.5 Python Verification Lab & ASSA Chief Examiner Traps
+## 1.5 Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Inputs: B1 = q60 = 0.012,  B2 = p60 = 1 - B1 = 0.988,  B3 = s = 0.4
+0.4p60 (UDD):             =1 - B3 * B1                    -->  0.995200  (0.4q60 = 0.004800)
+0.4p60 (Constant Force):  =B2 ^ B3                        -->  0.995183  (0.4q60 = 0.004817)
+Constant Force mu:        =-LN(B2)                        -->  0.012073
+
+' Conditional UDD starting at fractional age x + s:  t_q_{x+s} = (t * q_x) / (1 - s * q_x)
+t_q_{x+s} (UDD):          =(t * $B$1) / (1 - $B$3 * $B$1)
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -152,6 +168,8 @@ mu_cf = -np.log(p60)
 print(f"0.4p60 (UDD)            = {p_udd:.6f}  (0.4q60 = {1 - p_udd:.6f})")
 print(f"0.4p60 (Constant Force) = {p_cf:.6f}  (0.4q60 = {1 - p_cf:.6f}, mu = {mu_cf:.6f})")
 ```
+
+:::
 
 ::: {.callout-warning}
 ## High-Frequency ASSA A213a Traps (2025–2026 Examiners' Reports)

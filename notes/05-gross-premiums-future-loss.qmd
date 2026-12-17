@@ -124,7 +124,22 @@ plt.show()
 
 ---
 
-## 5.4 Python Verification Lab & ASSA Chief Examiner Traps
+## 5.4 Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Inputs: S=B1=100000, A_x=B2=0.35, 2A_x=B3=0.18, i=B4=0.05, d=B5=B4/(1+B4)
+a_dot_x:                  =(1 - B2) / B5                                            -->  13.6500
+Net Premium P_net:        =B1 * B2 / B6                                             -->  R 2,564.10
+Gross Premium G:          =((B1+300)*B2 + 500 + 50*(B6-1)) / (B6 - 0.25 - 0.04*(B6-1)) --> R 2,847.20
+SD(L0_net):               =(B1 + B7/B5) * SQRT(B3 - B2^2)                           -->  R 36,923.08
+SD(L0_gross):             =(B1 + 300 + (0.96*B8 - 50)/B5) * SQRT(B3 - B2^2)         -->  R 37,650.09
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -143,6 +158,8 @@ print(f"G_gross = R{G:,.2f}")
 print(f"SD(L0_net)   = R{sd_L0_net:,.2f}")
 print(f"SD(L0_gross) = R{sd_L0_gross:,.2f}")
 ```
+
+:::
 
 ::: {.callout-warning}
 ## High-Frequency ASSA A213a Traps (2025–2026 Examiners' Reports)

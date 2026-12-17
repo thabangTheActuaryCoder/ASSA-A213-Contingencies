@@ -129,7 +129,23 @@ plt.show()
 
 ---
 
-## 4.4 Python Verification Lab & ASSA Chief Examiner Traps
+## 4.4 Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Inputs: B1 = mu_d = 0.015,  B2 = mu_w = 0.085,  B3 = mu_tot = B1 + B2 = 0.100
+(ap)_x (Survival):        =EXP(-B3)                       -->  0.904837  ((aq)_x = 0.095163)
+Dependent (aq)^d:         =(B1 / B3) * (1 - B4)           -->  0.014274  (< independent q^d = 0.014888)
+Dependent (aq)^w:         =(B2 / B3) * (1 - B4)           -->  0.080888  (< independent q^w = 0.081488)
+Independent q^d:          =1 - EXP(-B1)                   -->  0.014888
+Independent q^w:          =1 - EXP(-B2)                   -->  0.081488
+Inverse Recovery mu^d:    =(B5 / (1 - B4)) * (-LN(B4))    -->  0.015000
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -151,6 +167,8 @@ print(f"Death      : dependent (aq)^d = {aq_d:.6f}  <  independent q^d = {q_ind_
 print(f"Withdrawal : dependent (aq)^w = {aq_w:.6f}  <  independent q^w = {q_ind_w:.6f}")
 print(f"Inverse recovery check: mu^d = {md_rec:.6f}")
 ```
+
+:::
 
 ::: {.callout-warning}
 ## High-Frequency ASSA A213 Traps (2025–2026 Examiners' Reports)

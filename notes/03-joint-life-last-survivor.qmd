@@ -130,7 +130,24 @@ plt.show()
 
 ---
 
-## 3.4 Python Verification Lab & ASSA Chief Examiner Traps
+## 3.4 Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Inputs: B1 = mu_x = 0.02,  B2 = mu_y = 0.03,  B3 = delta = 0.05
+a_x:                      =1 / (B1 + B3)                  -->  14.2857
+a_y:                      =1 / (B2 + B3)                  -->  12.5000
+a_xy (Joint-Life):        =1 / (B1 + B2 + B3)             -->  10.0000
+a_last (Last-Survivor):   =B5 + B6 - B7                   -->  16.7857
+a_{x|y} (Reversionary):   =B6 - B7                        -->  2.5000
+A^1_xy (x dies 1st):      =B1 / (B1 + B2 + B3)            -->  0.200000
+A_last (2nd death):       =1 - B3 * B8                    -->  0.160714
+```
+
+#### Python Verification
 
 ```{python}
 mx, my, delta = 0.02, 0.03, 0.05
@@ -144,6 +161,8 @@ print(f"ax={ax:.4f}, ay={ay:.4f}, axy={axy:.4f}")
 print(f"a_last={a_last:.4f}, a_x|y={a_rev:.4f}")
 print(f"A1_xy={A1_xy:.6f}, A_last={A_last:.6f} (check 1-d*a_last={1 - delta*a_last:.6f})")
 ```
+
+:::
 
 ::: {.callout-warning}
 ## High-Frequency ASSA A213a Traps (2025–2026 Examiners' Reports)

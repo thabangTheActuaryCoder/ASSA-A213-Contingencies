@@ -134,7 +134,27 @@ plt.show()
 
 ---
 
-## 7.3 Python Verification Lab & ASSA Chief Examiner Traps
+## 7.3 Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' 1. Assurance Portfolio (N=1000, q=0.008, Actual=6, S=500000, End-of-year Reserve 6V=120000)
+DSAR_ass (B2):            =500000 - 120000                -->  R 380,000
+EDS_ass  (B3):            =1000 * 0.008 * B2              -->  R 3,040,000
+ADS_ass  (B4):            =6 * B2                         -->  R 2,280,000
+Mortality Profit:         =B3 - B4                        --> +R 760,000  (Fewer deaths = profit!)
+
+' 2. Annuity Portfolio (N=500, q=0.020, Actual=12, Reserve released = 480000 => DSAR = -480000)
+DSAR_ann (C2):            =-480000                        --> -R 480,000
+EDS_ann  (C3):            =500 * 0.020 * C2               --> -R 4,800,000
+ADS_ann  (C4):            =12 * C2                        --> -R 5,760,000
+Mortality Profit:         =C3 - C4                        --> +R 960,000  (More deaths = annuity profit!)
+```
+
+#### Python Verification
 
 ```{python}
 dsar_ass = 500_000 - 120_000
@@ -148,6 +168,8 @@ mp_ann = eds_ann - ads_ann
 print(f"Assurance: DSAR=R{dsar_ass:,.0f}, EDS=R{eds_ass:,.0f}, ADS=R{ads_ass:,.0f}, MP=R{mp_ass:+,.0f}")
 print(f"Annuity  : DSAR=R{dsar_ann:,.0f}, EDS=R{eds_ann:,.0f}, ADS=R{ads_ann:,.0f}, MP=R{mp_ann:+,.0f}")
 ```
+
+:::
 
 ::: {.callout-warning}
 ## High-Frequency ASSA A213a Traps (2025–2026 Examiners' Reports)

@@ -154,7 +154,30 @@ plt.show()
 
 ---
 
-## 9.4 Python Verification Lab & Excel Zeroisation Formula
+## 9.4 Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Backward Zeroisation Sheet: CF = (120, -45, -80) in B2:B4; q = (0.004, 0.005, 0.006) in C2:C4; i_nu = 4%
+' Step 1 (Year 3): Need non-unit reserve at end of Yr 2 to eliminate -80
+V2 (D3):                  =MAX(0, -B4 / (1 + 0.04))                       -->  R 76.92  (PRO3_zero = 0.00)
+
+' Step 2 (Year 2): Carry V2 back with survivor factor (1 - q2 = 0.995)
+CF2_adj (E3):             =B3 - (1 - C3) * D3                             --> -R 121.54
+V1 (D2):                  =MAX(0, -E3 / (1 + 0.04))                       -->  R 116.86 (PRO2_zero = 0.00)
+
+' Step 3 (Year 1): Carry V1 back with survivor factor (1 - q1 = 0.996) — NEVER zeroise Year 1!
+PRO1_zero (F2):           =B2 - (1 - C2) * D2                             --> +R 3.60
+
+' NPV Comparison at RDR = 10%
+NPV_unzeroised:           =NPV(10%, B2*1, B3*(1-C2), B4*(1-C2)*(1-C3))    -->  R 12.48
+NPV_zeroised:             =F2 / 1.10                                      -->  R 3.28  (Zeroisation cost = R9.21!)
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -174,6 +197,8 @@ print(f"V2 = R{V2:.2f},  cf2_adj = R{cf2_adj:.2f},  V1 = R{V1:.2f}")
 print(f"PRO_zero       = {np.round(pro_zero, 2)}")
 print(f"NPV unzeroised = R{npv_unzero:.2f}  vs.  NPV zeroised = R{npv_zero:.2f}")
 ```
+
+:::
 
 ::: {.callout-warning}
 ## High-Frequency ASSA A213a & A213b Zeroisation Traps

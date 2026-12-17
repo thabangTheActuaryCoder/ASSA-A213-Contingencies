@@ -108,7 +108,25 @@ plt.show()
 
 ---
 
-## 8.3 Python Verification Lab & A213b Excel CBA Blueprint
+## 8.3 Excel (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### Excel (Exam Paper B)
+
+```excel
+' Columns A=t (1..3), B=PRO_t (-180, 140, 165), C=q_t (0.005, 0.006, 0.007), D=Inforce (_{t-1}p_x)
+Inforce D2:               =1                              -->  1.00000
+Inforce D3 (drag down):   =D2 * (1 - C2)                  -->  0.99500,  0.98903
+Profit Signature E2:E4:   =B2 * D2                        --> -180.00,  139.30,  163.19
+
+' Summary at RDR = 10% ($G$1 = 0.10), Annual Premium = R1,000 paid at START of each year (t=0,1,2)
+NPV (t = 1, 2, 3):        =NPV($G$1, E2:E4)                               -->  R 74.09
+EPV(Prem) (t = 0, 1, 2):  =1000*D2 + NPV($G$1, 1000*D3:D4)                -->  R 2,721.93
+Profit Margin:            =G3 / G4                                        -->  2.72%
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -128,6 +146,8 @@ print(f"NPV       = R{npv:.2f}")
 print(f"EPV(Prem) = R{epv_prem:.2f}")
 print(f"Margin    = {margin:.2%}")
 ```
+
+:::
 
 ::: {.callout-warning}
 ## High-Frequency ASSA A213a & A213b CBA Traps
