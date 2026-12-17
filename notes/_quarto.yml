@@ -5,6 +5,7 @@ project:
     - "slides-pdf/*.pdf"
 
 book:
+  favicon: images/khalanga-favicon.png
   title: "ASSA Subject A213: Contingencies"
   subtitle: "Intermediate Technical Study Notes, Python Verification & Excel CBA Lab · Khalanga — The Actuary Coder"
   author: "Thabang Bongani Junior Baloyi"
