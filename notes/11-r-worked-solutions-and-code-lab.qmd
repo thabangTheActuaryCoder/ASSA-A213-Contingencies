@@ -1,0 +1,230 @@
+# Executed R & Excel CBA Code Lab — Worked Actuarial Valuations {#sec-a213-r-lab}
+
+::: {.chapter-meta}
+[ASSA A213 / CM1B Excel + R Lab]{.assa-pill}
+[Excel CBA Formulas · Verified R 4.6.0 Output]{.assa-pill .assa-pill-slate}
+[Life Tables · Joint Life · Reserves · Profit Testing]{.assa-pill .assa-pill-teal}
+[[Lecture Slides (PDF)](slides-pdf/L10_Past_Papers_CBA_Excel.pdf)]{.assa-pill .assa-pill-slate}
+:::
+
+::: {.chapter-epigraph}
+"Actuaries make financial sense of the future."
+
+[— Institute and Faculty of Actuaries Motto]{.epigraph-author}
+:::
+
+::: {.callout-important}
+## Exam-Ready for BOTH Excel CBA (A213b / CM1B) and R Cross-Checking
+ASSA **A213b / IFoA CM1B** is examined directly in **Microsoft Excel**. Every worked question below pairs the **exact copy-paste Excel formulas & cell-layout table** with its **verified R 4.6.0 script and exact numerical results**, so you can build clean, auditable spreadsheets at exam speed without off-by-one cell errors.
+:::
+
+---
+
+## 11.1 A213 Actuarial Formula $\leftrightarrow$ Excel & R Rosetta Stone
+
+| Actuarial Valuation Function | Exact Excel Formula (CBA Exam) | Vectorised R One-Liner | Key Trap to Avoid! |
+| :--- | :--- | :--- | :--- |
+| **Survival ${}_t p_x$** | `=B12/$B$7` *(lock base $l_x$ with `$`!)* | `tpx <- lx[idx + t_seq] / lx[idx]` | Forgetting `$B$7` shifts the denominator down when dragging! |
+| **Term Assurance $A_{x:\overline{n}|}^{1}$** | `=SUMPRODUCT((1+$B$1)^-(A2:A11+1), C2:C11, D2:D11)` | `sum(v^(t_seq + 1) * tpx * q_seq)` | Death benefit pays at **end** of year ($v^{t+1}$), NOT $v^t$! |
+| **Annuity-Due $\ddot{a}_{x:\overline{n}|}$** | `=SUMPRODUCT((1+$B$1)^-A2:A11, C2:C11)` | `sum(v^t_seq * tpx)` | Starts at $t = 0$ (payment **in advance**, $v^0 = 1$)! |
+| **Last-Survivor $\ddot{a}_{\overline{xy}}$** | `=E2 + F2 - SUMPRODUCT((1+$B$1)^-A2:A52, C2:C52, D2:D52)` | `adot_x + adot_y - sum(v^k * px * py)` | Never forget to subtract $\ddot{a}_{xy}$ (inclusion–exclusion)! |
+| **Premium Conversion** | `=1 - ($B$1/(1+$B$1)) * G2` | `1 - (i / (1 + i)) * adot` | Uses **$d = i/(1+i)$**, NOT $i$! |
+| **Mortality Profit** | `=(B2*C2 - D2) * (E2 - F2)` | `(N * q - actual_d) * (S - V_next)` | DSAR uses the **END-of-year reserve ${}_{t+1}V$**, NOT ${}_t V$! |
+| **Profit Test NPV** | `=NPV($B$2, G2:G4)` *(cashflows at $t=1,2,3$)* | `sum(profit_sig / (1 + rdr)^(1:3))` | Excel `=NPV(r, range)` starts at **$t=1$** — for PV of premiums at $t=0,1,2$, use `=F2 + NPV($B$2, F3:F4)`! |
+
+---
+
+## 11.2 4 Fully Solved A213 Actuarial Questions (Executed R Code + Real Output)
+
+### Worked R Question 1 — Life Table Construction, 10-Year Endowment Assurance & Net Level Premium
+
+**Question:** Construct a Makeham mortality table for ages $40$ to $100$ with $\mu_x = 0.0005 + 0.00004\,e^{0.095x}$ and $q_x = 1 - e^{-\mu_x}$ ($l_{40} = 100\,000$). At effective interest rate $i = 5\%$ p.a., compute $A_{45:\overline{10}|}^{1}$, $A_{45:\overline{10}|}^{\;\;1}$, $A_{45:\overline{10}|}$, $\ddot{a}_{45:\overline{10}|}$, and the annual net level premium $P$ for a **R$500\,000$ 10-year endowment** issued to $(45)$.
+
+```r
+ages <- 40:100
+mu_x <- 0.0005 + 0.00004 * exp(0.095 * ages)
+qx <- 1 - exp(-mu_x); qx[length(qx)] <- 1.0
+px <- 1 - qx
+lx <- numeric(length(ages)); lx[1] <- 100000
+for (k in 2:length(ages)) lx[k] <- lx[k - 1] * px[k - 1]
+
+i <- 0.05; v <- 1 / (1 + i)
+idx45 <- which(ages == 45)
+t_seq <- 0:9
+tpx   <- lx[idx45 + t_seq] / lx[idx45]
+q_seq <- qx[idx45 + t_seq]
+
+A_term <- sum(v^(t_seq + 1) * tpx * q_seq)
+A_pure <- v^10 * (lx[idx45 + 10] / lx[idx45])
+A_end  <- A_term + A_pure
+adot   <- sum(v^t_seq * tpx)
+P_net  <- 500000 * A_end / adot
+```
+
+```text
+# Verified R 4.6.0 Output:
+Term Assurance A^1_{45:10} = 0.037001
+Pure Endowment A_{45:10}^1 = 0.583535
+Endowment      A_{45:10}   = 0.620536   (Check: 1 - d*a_dot = 1 - (0.05/1.05)*7.968745 = 0.620536!)
+Annuity-Due    a_dot_{45:10} = 7.968745
+Annual Net Level Premium P = R 38,935.61
+```
+
+**Exam Insight:** Notice the exact self-check identity $A_{45:\overline{10}|} = 1 - d\,\ddot{a}_{45:\overline{10}|} = 1 - \frac{0.05}{1.05}(7.968745) = \mathbf{0.620536}$ — if your Excel or R assurance and annuity ever disagree on $A + d\ddot{a} = 1$, you immediately caught an indexing bug!
+
+---
+
+### Worked R Question 2 — Joint-Life, Last-Survivor & Reversionary Annuities
+
+**Question:** Using the same mortality table and $i = 5\%$, value whole-life annuities-due $\ddot{a}_{45}$, $\ddot{a}_{50}$, $\ddot{a}_{45:50}$, $\ddot{a}_{\overline{45:50}}$, the reversionary annuity $\ddot{a}_{50|45}$ (payable to $(45)$ after $(50)$ dies), and assurances $A_{45:50}$ and $A_{\overline{45:50}}$ assuming independent lives.
+
+```r
+idx50 <- which(ages == 50)
+max_t <- length(ages) - idx50
+k_seq <- 0:(max_t - 1)
+p45 <- lx[idx45 + k_seq] / lx[idx45]
+p50 <- lx[idx50 + k_seq] / lx[idx50]
+
+adot45     <- sum(v^k_seq * p45)
+adot50     <- sum(v^k_seq * p50)
+adot_joint <- sum(v^k_seq * p45 * p50)
+adot_last  <- adot45 + adot50 - adot_joint
+adot_rev   <- adot45 - adot_joint          # Reversionary: payable to (45) after (50) dies
+
+d_rate  <- i / (1 + i)
+A_joint <- 1 - d_rate * adot_joint
+A_last  <- 1 - d_rate * adot_last
+```
+
+```text
+# Verified R 4.6.0 Output:
+a_dot_45 = 15.9166  |  a_dot_50 = 14.8575
+Joint-Life    a_dot_{45:50}       = 13.5453   (A_{45:50}       = 0.354985)
+Last-Survivor a_dot_{\overline{45:50}} = 17.2288   (A_{\overline{45:50}} = 0.179583)
+Reversionary  a_dot_{50|45}       =  2.3713
+```
+
+**Ordering Sanity Check (Zero-Calc MCQ Rule!):** Always check $\ddot{a}_{xy} < \min(\ddot{a}_x, \ddot{a}_y) < \max(\ddot{a}_x, \ddot{a}_y) < \ddot{a}_{\overline{xy}}$ (`13.55 < 14.86 < 15.92 < 17.23`) and $A_{\overline{xy}} < A_{xy}$ (`0.180 < 0.355`, because the second death happens later so it is discounted harder!).
+
+---
+
+### Worked R Question 3 — Prospective Reserves (${}_5 V$, ${}_6 V$), DSAR & Mortality Profit
+
+**Question:** For a portfolio of $1\,000$ identical policies from Question 1 in force at the start of policy year 6 ($t = 5$, age $50$), compute the prospective reserves ${}_5 V$ and ${}_6 V$, the Death Strain at Risk ($\text{DSAR}_6$), and the **Mortality Profit** if **$4$ actual deaths** occur during year 6.
+
+```r
+# Reserve at t = 5 (age 50, 5 years remaining)
+t5 <- 0:4; tpx50 <- lx[idx50 + t5] / lx[idx50]
+A_end5 <- sum(v^(t5 + 1) * tpx50 * qx[idx50 + t5]) + v^5 * (lx[idx50 + 5] / lx[idx50])
+V5 <- 500000 * A_end5 - P_net * sum(v^t5 * tpx50)
+
+# Reserve at t = 6 (age 51, 4 years remaining)
+idx51 <- which(ages == 51); t4 <- 0:3; tpx51 <- lx[idx51 + t4] / lx[idx51]
+A_end4 <- sum(v^(t4 + 1) * tpx51 * qx[idx51 + t4]) + v^4 * (lx[idx51 + 4] / lx[idx51])
+V6 <- 500000 * A_end4 - P_net * sum(v^t4 * tpx51)
+
+DSAR <- 500000 - V6
+EDS  <- 1000 * qx[idx50] * DSAR
+ADS  <- 4 * DSAR
+mort_profit <- EDS - ADS
+```
+
+```text
+# Verified R 4.6.0 Output:
+5V = R 217,774.34  |  6V = R 268,361.72  |  DSAR = R 231,638.28
+q_50 = 0.005110 (Expected deaths = 5.11 vs Actual = 4)
+EDS = R 1,183,734.00  |  ADS = R 926,553.13  |  Mortality Profit = +R 257,180.87
+```
+
+**Actuarial Interpretation:** Fewer deaths occurred (`4`) than expected (`5.11`), generating a **mortality profit of +R257,180.87** (`(5.110 - 4) × R231,638.28`) because $\text{DSAR} > 0$ on an endowment assurance!
+
+---
+
+### Worked R Question 4 — 3-Year Unit-Linked Profit Test, NPV & Profit Margin
+
+**Question:** Profit-test a 3-year annual-premium (R$10\,000$) unit-linked endowment: allocation `95%, 100%, 100%`, bid–offer spread `5%`, AMC `1%` p.a., unit growth `8%`, non-unit interest `4%`, expenses `R450, R120, R120`, mortality `q = (0.003, 0.004, 0.005)`, death benefit `max(35,000, Unit Fund)`, risk discount rate `10%`. Compute the Unit Fund, Profit Vector, Profit Signature, NPV, and Profit Margin.
+
+```r
+P_ul <- 10000; alloc <- c(0.95, 1.00, 1.00); bid_offer <- 0.05
+amc <- 0.01; i_u <- 0.08; i_nu <- 0.04; rdr <- 0.10
+exp_nu <- c(450, 120, 120); q_ul <- c(0.003, 0.004, 0.005); sum_ins <- 35000
+
+unit_fund <- nu_cf <- numeric(3); prev_uf <- 0
+for (t in 1:3) {
+  invested   <- P_ul * alloc[t] * (1 - bid_offer)
+  uf_end     <- (prev_uf + invested) * (1 + i_u) * (1 - amc)
+  alloc_fee  <- P_ul - invested
+  int_nu     <- (alloc_fee - exp_nu[t]) * i_nu
+  amc_fee    <- (prev_uf + invested) * (1 + i_u) * amc
+  death_cost <- q_ul[t] * max(sum_ins - uf_end, 0)
+  unit_fund[t] <- uf_end
+  nu_cf[t]     <- alloc_fee - exp_nu[t] + int_nu + amc_fee - death_cost
+  prev_uf      <- uf_end
+}
+inforce    <- c(1, 1 - q_ul[1], (1 - q_ul[1]) * (1 - q_ul[2]))
+profit_sig <- nu_cf * inforce
+npv        <- sum(profit_sig / (1 + rdr)^(1:3))
+pv_prem    <- sum(P_ul * inforce / (1 + rdr)^(0:2))
+pm         <- npv / pv_prem
+```
+
+```text
+# Verified R 4.6.0 Output:
+End-of-Year Unit Fund:  R  9,649.53   R 20,474.68   R 32,048.93
+Profit Vector (CF_t):   R    567.42   R    543.91   R    704.17
+Profit Signature:       R    567.42   R    542.28   R    699.25
+NPV = R 1,489.36  |  PV(Premiums) = R 27,270.35  |  Profit Margin = 5.46%
+```
+
+**Zeroisation Check:** Because every entry of the Profit Vector (`+567.42, +543.91, +704.17`) is strictly positive, **no non-unit reserves are required** — if Year 3 had been negative (e.g. `-200`), you would set up a Year-2 non-unit reserve of $200 / (1 + i_{\text{nu}}) = 200 / 1.04$!
+
+---
+
+## 11.3 Exact Excel CBA Formula Blueprints & Cell-by-Cell Output Tables (A213b)
+
+Copy these exact Excel cell structures straight into your **A213b / CM1B** workbook:
+
+### Excel Blueprint 1 — Unit-Linked Profit Test Sheet (Question 4 Exact Formulas)
+
+Assume parameters sit in `B1:B8` (`P=10000`, `spread=0.05`, `AMC=0.01`, `i_u=0.08`, `i_nu=0.04`, `RDR=0.10`, `SA=35000`), and rows `11:13` correspond to years `t = 1, 2, 3`:
+
+| Col | Column Header | Exact Excel Formula (Row 11, drag down to Row 13) | Yr 1 Result | Yr 2 Result | Yr 3 Result |
+| :---: | :--- | :--- | ---: | ---: | ---: |
+| **A** | Year $t$ | `1`, `2`, `3` | `1` | `2` | `3` |
+| **B** | Invested Premium | `=$B$1 * alloc_t * (1 - $B$2)` | `9,025.00` | `9,500.00` | `9,500.00` |
+| **C** | Unit Fund (End) | `=(C10 + B11) * (1 + $B$4) * (1 - $B$3)` *(set `C10 = 0`)* | `9,649.53` | `20,474.68` | `32,048.93` |
+| **D** | Non-Unit Fee + Int | `=($B$1 - B11 - Exp_t) * (1 + $B$5) + (C10 + B11)*(1 + $B$4)*$B$3` | `643.47` | `601.81` | `718.92` |
+| **E** | Expected Death Cost | `=q_t * MAX($B$7 - C11, 0)` | `76.05` | `57.90` | `14.76` |
+| **F** | **Profit Vector** $CF_t$ | `=D11 - E11` | **`567.42`** | **`543.91`** | **`704.17`** |
+| **G** | In-Force ${}_{t-1}p_x$ | Row 11: `=1`; Row 12+: `=G11 * (1 - q_prev)` | `1.0000` | `0.9970` | `0.9930` |
+| **H** | **Profit Signature** | `=F11 * G11` | **`567.42`** | **`542.28`** | **`699.25`** |
+
+**Summary Output Cells (Notice the `NPV` $t=0$ Trap!):**
+
+```excel
+NPV (at RDR = 10%):        =NPV($B$6, H11:H13)                     -->  R 1,489.36
+PV of Premiums (t=0,1,2):  =$B$1*G11 + NPV($B$6, $B$1*G12:G13)     -->  R 27,270.35
+Profit Margin:             =B15 / B16                              -->  5.46%
+Zeroisation Reserve (Yr2): =MAX(0, -F13 / (1 + $B$5))              -->  R 0.00
+```
+
+### Excel Blueprint 2 — Quick Formulas for Questions 1–3 (Endowment, Joint-Life & Mortality Profit)
+
+```excel
+' Q1: 10-Yr Endowment & Net Premium (with t=0..9 in A2:A11, tpx in C2:C11, q in D2:D11, i in $B$1)
+A_term:  =SUMPRODUCT((1+$B$1)^-(A2:A11+1), C2:C11, D2:D11)         -->  0.037001
+A_pure:  =(1+$B$1)^-10 * (lx_55 / lx_45)                           -->  0.583535
+a_dot:   =SUMPRODUCT((1+$B$1)^-A2:A11, C2:C11)                     -->  7.968745
+P_net:   =500000 * (A_term + A_pure) / a_dot                       -->  R 38,935.61
+
+' Q2: Joint-Life, Last-Survivor & Reversionary (k=0..50 in A2:A52, p45 in C2:C52, p50 in D2:D52)
+a_xy:    =SUMPRODUCT((1+$B$1)^-A2:A52, C2:C52, D2:D52)             -->  13.5453
+a_last:  =a_45 + a_50 - a_xy                                       -->  17.2288
+a_rev:   =a_45 - a_xy                                              -->  2.3713
+
+' Q3: Mortality Profit at Year 6 (N=1000, q50=0.005110, Actual=4, S=500000, 6V=268361.72)
+DSAR:    =500000 - 268361.72                                       -->  R 231,638.28
+EDS:     =1000 * 0.005110 * DSAR                                   -->  R 1,183,734.00
+ADS:     =4 * DSAR                                                 -->  R 926,553.13
+Profit:  =EDS - ADS                                                -->  +R 257,180.87
+```

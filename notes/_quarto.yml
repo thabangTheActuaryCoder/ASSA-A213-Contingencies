@@ -45,6 +45,7 @@ book:
     - part: "Part IV: Past-Paper & Excel CBA Mastery"
       chapters:
         - 10-past-papers-and-cba-excel.qmd
+        - 11-r-worked-solutions-and-code-lab.qmd
     - references.qmd
 
 bibliography: references.bib

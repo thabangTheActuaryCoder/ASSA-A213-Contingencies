@@ -37,3 +37,4 @@ This book is anchored 100% to the official **2027 Actuarial Society of South Afr
 | | 8. Cashflow Projections, Profit Testing & Product Pricing | 3.4 | Ch. 24 | [PDF](slides-pdf/L08_Profit_Testing_Pricing.pdf) |
 | | 9. Unit-Linked Contracts, Non-Unit Reserves & Zeroisation | 3.5 | Ch. 25 | [PDF](slides-pdf/L09_Unit_Linked_Zeroisation.pdf) |
 | **Part IV: Exam & Excel CBA Mastery** | 10. 2019–2026 Past-Paper Blueprint, A213b Excel Guide & 10 MCQ Drills | All (A213a + b) | Ch. 13 – 25 | [PDF](slides-pdf/L10_Past_Papers_CBA_Excel.pdf) |
+| **Part IV: Exam & Excel CBA Mastery** | 11. Executed R Code Lab & Worked Actuarial Valuations | A213 (R Cross-Check) | 4 Full Executed R Solutions | [PDF](slides-pdf/L10_Past_Papers_CBA_Excel.pdf) |
